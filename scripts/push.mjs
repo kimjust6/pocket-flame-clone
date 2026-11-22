@@ -19,7 +19,7 @@ const isWindows = process.platform === "win32";
 const workspaceRoot = process.cwd();
 
 const targetCwd = isWindows ? toWslPath(workspaceRoot) : workspaceRoot;
-const deployCmd = `cd ${shellQuoteSingle(targetCwd)} && npx -y -p node@24 -p phio phio deploy blinks 2>&1`;
+const deployCmd = `cd ${shellQuoteSingle(targetCwd)} && npx -y -p node@24 -p phio phio deploy --verbose blinks 2>&1`;
 
 const command = isWindows ? "wsl" : "bash";
 const args = isWindows ? ["bash", "-lc", deployCmd] : ["-lc", deployCmd];

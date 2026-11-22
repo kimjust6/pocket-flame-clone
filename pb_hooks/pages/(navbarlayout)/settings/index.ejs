@@ -452,7 +452,7 @@
                     <template x-for="app in sortedApplications()" :key="app.id">
                         <tr
                             class="border-[color:var(--color-primary)]/5 border-b"
-                            :class="dragRowClasses('apps', app.id)"
+                            :class="[dragRowClasses('apps', app.id), app.hidden ? 'opacity-50' : '']"
                             :draggable="isOrderDragEnabled('apps')"
                             @dragstart="onRowDragStart('apps', app.id, $event)"
                             @dragover="onRowDragOver('apps', app.id, $event)"
@@ -469,10 +469,14 @@
                                     x-html="app.icon || '🔗'"
                                 ></div>
                             </td>
-                            <td
-                                class="text-sm font-semibold"
-                                x-text="app.name"
-                            ></td>
+                            <td class="text-sm font-semibold">
+                                <span x-text="app.name"></span>
+                                <span
+                                    x-show="app.hidden"
+                                    class="badge badge-ghost badge-xs ml-1.5 opacity-80"
+                                    >Hidden</span
+                                >
+                            </td>
                             <td
                                 class="max-w-[200px] truncate font-mono text-xs opacity-70"
                                 x-text="app.url"
@@ -481,19 +485,26 @@
                                 class="text-xs opacity-60"
                                 x-text="app.description || '-'"
                             ></td>
-                            <td class="space-x-1 text-right">
-                                <button
-                                    @click="openAppModal(app)"
-                                    class="btn btn-ghost btn-xs font-semibold text-[color:var(--color-accent)]"
-                                >
-                                    Edit
-                                </button>
-                                <button
-                                    @click="deleteApp(app.id)"
-                                    class="btn btn-ghost btn-xs font-semibold text-red-500"
-                                >
-                                    Delete
-                                </button>
+                            <td class="whitespace-nowrap text-right">
+                                <div class="inline-flex items-center justify-end gap-1">
+                                    <button
+                                        @click="toggleAppHidden(app)"
+                                        class="btn btn-ghost btn-xs font-semibold opacity-70 hover:opacity-100"
+                                        x-text="app.hidden ? 'Show' : 'Hide'"
+                                    ></button>
+                                    <button
+                                        @click="openAppModal(app)"
+                                        class="btn btn-ghost btn-xs font-semibold text-[color:var(--color-accent)]"
+                                    >
+                                        Edit
+                                    </button>
+                                    <button
+                                        @click="deleteApp(app.id)"
+                                        class="btn btn-ghost btn-xs font-semibold text-red-500"
+                                    >
+                                        Delete
+                                    </button>
+                                </div>
                             </td>
                         </tr>
                     </template>
@@ -686,7 +697,7 @@
                     <template x-for="b in sortedBookmarks()" :key="b.id">
                         <tr
                             class="border-[color:var(--color-primary)]/5 border-b"
-                            :class="dragRowClasses('bookmarks', b.id)"
+                            :class="[dragRowClasses('bookmarks', b.id), b.hidden ? 'opacity-50' : '']"
                             :draggable="isOrderDragEnabled('bookmarks')"
                             @dragstart="onRowDragStart('bookmarks', b.id, $event)"
                             @dragover="onRowDragOver('bookmarks', b.id, $event)"
@@ -704,27 +715,38 @@
                                     x-html="b.icon || '🔗'"
                                 ></div>
                             </td>
-                            <td
-                                class="text-sm font-semibold"
-                                x-text="b.name"
-                            ></td>
+                            <td class="text-sm font-semibold">
+                                <span x-text="b.name"></span>
+                                <span
+                                    x-show="b.hidden"
+                                    class="badge badge-ghost badge-xs ml-1.5 opacity-80"
+                                    >Hidden</span
+                                >
+                            </td>
                             <td
                                 class="max-w-[200px] truncate font-mono text-xs opacity-70"
                                 x-text="b.url"
                             ></td>
-                            <td class="space-x-1 text-right">
-                                <button
-                                    @click="openBookmarkModal(b)"
-                                    class="btn btn-ghost btn-xs font-semibold text-[color:var(--color-accent)]"
-                                >
-                                    Edit
-                                </button>
-                                <button
-                                    @click="deleteBookmark(b.id)"
-                                    class="btn btn-ghost btn-xs font-semibold text-red-500"
-                                >
-                                    Delete
-                                </button>
+                            <td class="whitespace-nowrap text-right">
+                                <div class="inline-flex items-center justify-end gap-1">
+                                    <button
+                                        @click="toggleBookmarkHidden(b)"
+                                        class="btn btn-ghost btn-xs font-semibold opacity-70 hover:opacity-100"
+                                        x-text="b.hidden ? 'Show' : 'Hide'"
+                                    ></button>
+                                    <button
+                                        @click="openBookmarkModal(b)"
+                                        class="btn btn-ghost btn-xs font-semibold text-[color:var(--color-accent)]"
+                                    >
+                                        Edit
+                                    </button>
+                                    <button
+                                        @click="deleteBookmark(b.id)"
+                                        class="btn btn-ghost btn-xs font-semibold text-red-500"
+                                    >
+                                        Delete
+                                    </button>
+                                </div>
                             </td>
                         </tr>
                     </template>
@@ -809,6 +831,14 @@
                         class="border-[color:var(--color-primary)]/20 input input-sm input-bordered w-full bg-transparent text-sm"
                     />
                 </div>
+                <label class="flex cursor-pointer items-center justify-between pt-1">
+                    <span class="font-semibold uppercase opacity-60">Hide from Startpage</span>
+                    <input
+                        type="checkbox"
+                        x-model="appForm.hidden"
+                        class="toggle toggle-accent toggle-sm"
+                    />
+                </label>
             </div>
 
             <div class="modal-action mt-6 flex justify-end gap-2">
@@ -956,6 +986,14 @@
                         class="border-[color:var(--color-primary)]/20 input input-sm input-bordered w-full bg-transparent text-sm"
                     />
                 </div>
+                <label class="flex cursor-pointer items-center justify-between pt-1">
+                    <span class="font-semibold uppercase opacity-60">Hide from Startpage</span>
+                    <input
+                        type="checkbox"
+                        x-model="bookmarkForm.hidden"
+                        class="toggle toggle-accent toggle-sm"
+                    />
+                </label>
             </div>
 
             <div class="modal-action mt-6 flex justify-end gap-2">
@@ -1051,9 +1089,9 @@
             },
 
             // Modal forms state
-            appForm: { id: '', name: '', url: '', icon: '', description: '', order: 0 },
+            appForm: { id: '', name: '', url: '', icon: '', description: '', order: 0, hidden: false },
             categoryForm: { id: '', name: '', order: 0 },
-            bookmarkForm: { id: '', name: '', url: '', icon: '', category: '', order: 0 },
+            bookmarkForm: { id: '', name: '', url: '', icon: '', category: '', order: 0, hidden: false },
 
             appModalOpen: false,
             categoryModalOpen: false,
@@ -1341,7 +1379,8 @@
                         url: item.url,
                         icon: item.icon || '',
                         description: item.description || '',
-                        order
+                        order,
+                        hidden: !!item.hidden
                     };
                 }
 
@@ -1352,7 +1391,8 @@
                         url: item.url,
                         icon: item.icon || '',
                         category: item.category,
-                        order
+                        order,
+                        hidden: !!item.hidden
                     };
                 }
 
@@ -1406,11 +1446,36 @@
                 }
             },
 
+            async toggleItemHidden(collection, itemsKey, item, label) {
+                const nextHidden = !item.hidden;
+                try {
+                    const updated = await this.pb.collection(collection).update(item.id, {
+                        hidden: nextHidden
+                    });
+                    const list = this[itemsKey];
+                    const idx = list.findIndex(x => x.id === item.id);
+                    if (idx !== -1) {
+                        list.splice(idx, 1, { ...list[idx], hidden: !!updated.hidden });
+                    }
+                    this.showToast(`${label} ${nextHidden ? 'hidden' : 'shown'}.`, 'success', 2000);
+                } catch (e) {
+                    this.showToast(`Failed to update ${label.toLowerCase()}: ` + e.message, 'error');
+                }
+            },
+
+            toggleAppHidden(app) {
+                return this.toggleItemHidden('applications', 'applications', app, 'Application');
+            },
+
+            toggleBookmarkHidden(bookmark) {
+                return this.toggleItemHidden('bookmarks', 'bookmarks', bookmark, 'Bookmark');
+            },
+
             openAppModal(app = null) {
                 if (app) {
-                    this.appForm = { ...app };
+                    this.appForm = { ...app, hidden: !!app.hidden };
                 } else {
-                    this.appForm = { id: '', user: this.userId, name: '', url: '', icon: '', description: '', order: this.applications.length + 1 };
+                    this.appForm = { id: '', user: this.userId, name: '', url: '', icon: '', description: '', order: this.applications.length + 1, hidden: false };
                 }
                 this.appModalOpen = true;
             },
@@ -1432,7 +1497,8 @@
                                 url: updated.url,
                                 icon: updated.icon || '',
                                 description: updated.description || '',
-                                order: updated.order
+                                order: updated.order,
+                                hidden: !!updated.hidden
                             });
                         }
                         this.showToast('Application updated successfully!', 'success');
@@ -1445,7 +1511,8 @@
                             url: created.url,
                             icon: created.icon || '',
                             description: created.description || '',
-                            order: created.order
+                            order: created.order,
+                            hidden: !!created.hidden
                         });
                         this.showToast('Application added successfully!', 'success');
                     }
@@ -1525,7 +1592,7 @@
 
             openBookmarkModal(b = null) {
                 if (b) {
-                    this.bookmarkForm = { ...b };
+                    this.bookmarkForm = { ...b, hidden: !!b.hidden };
                 } else {
                     this.bookmarkForm = {
                         id: '',
@@ -1533,7 +1600,8 @@
                         url: '',
                         icon: '',
                         category: this.categories.length > 0 ? this.categories[0].id : '',
-                        order: this.bookmarks.length + 1
+                        order: this.bookmarks.length + 1,
+                        hidden: false
                     };
                 }
                 this.bookmarkModalOpen = true;
@@ -1560,7 +1628,8 @@
                                 url: updated.url,
                                 icon: updated.icon || '',
                                 category: updated.category,
-                                order: updated.order
+                                order: updated.order,
+                                hidden: !!updated.hidden
                             });
                         }
                         this.showToast('Bookmark updated successfully!', 'success');
@@ -1573,7 +1642,8 @@
                             url: created.url,
                             icon: created.icon || '',
                             category: created.category,
-                            order: created.order
+                            order: created.order,
+                            hidden: !!created.hidden
                         });
                         this.showToast('Bookmark added successfully!', 'success');
                     }

@@ -333,7 +333,7 @@ function flameDashboard() {
                 const query = this.searchQuery.trim();
                 const qLower = query.toLowerCase();
 
-                const matchedApp = this.apps.find(a => a.name.toLowerCase() === qLower);
+                const matchedApp = this.apps.find(a => !a.hidden && a.name.toLowerCase() === qLower);
                 if (matchedApp) {
                     window.open(matchedApp.url, '_blank');
                 } else {
@@ -344,9 +344,10 @@ function flameDashboard() {
         },
 
         filterApps() {
-            if (!this.searchQuery) return this.apps;
+            const visibleApps = (this.apps || []).filter(a => !a.hidden);
+            if (!this.searchQuery) return visibleApps;
             const q = this.searchQuery.toLowerCase();
-            return this.apps.filter(a =>
+            return visibleApps.filter(a =>
                 a.name.toLowerCase().includes(q) ||
                 a.url.toLowerCase().includes(q) ||
                 (a.description && a.description.toLowerCase().includes(q))
@@ -354,18 +355,30 @@ function flameDashboard() {
         },
 
         hasBookmarks() {
-            return (this.bookmarksByCategory || []).some(cat => cat.bookmarks && cat.bookmarks.length > 0);
+            return (this.bookmarksByCategory || []).some(cat => (cat.bookmarks || []).some(b => !b.hidden));
         },
 
         filterBookmarks() {
             const q = (this.searchQuery || '').trim().toLowerCase();
+            const visibleCategories = (this.bookmarksByCategory || [])
+                .map(cat => {
+                    const allBookmarks = cat.bookmarks || [];
+                    const visibleBookmarks = allBookmarks.filter(b => !b.hidden);
+                    return {
+                        ...cat,
+                        bookmarks: visibleBookmarks,
+                        allHidden: allBookmarks.length > 0 && visibleBookmarks.length === 0
+                    };
+                })
+                .filter(cat => !cat.allHidden);
+
             if (!q) {
-                return this.bookmarksByCategory || [];
+                return visibleCategories;
             }
 
-            return (this.bookmarksByCategory || []).map(cat => {
+            return visibleCategories.map(cat => {
                 const catNameMatches = (cat.name || '').toLowerCase().includes(q);
-                const filtered = (cat.bookmarks || []).filter(b =>
+                const filtered = cat.bookmarks.filter(b =>
                     (b.name && b.name.toLowerCase().includes(q)) ||
                     (b.url && b.url.toLowerCase().includes(q))
                 );
@@ -373,7 +386,7 @@ function flameDashboard() {
                     id: cat.id,
                     name: cat.name,
                     order: cat.order,
-                    bookmarks: catNameMatches ? (cat.bookmarks || []) : filtered,
+                    bookmarks: catNameMatches ? cat.bookmarks : filtered,
                     matches: catNameMatches || filtered.length > 0
                 };
             }).filter(cat => cat.matches);

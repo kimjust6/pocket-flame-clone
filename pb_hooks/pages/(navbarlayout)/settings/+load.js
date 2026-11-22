@@ -83,7 +83,8 @@ module.exports = function (context) {
                 url: app.getString("url"),
                 icon: app.getString("icon"),
                 description: app.getString("description"),
-                order: app.getInt("order")
+                order: app.getInt("order"),
+                hidden: app.getBool("hidden")
             }));
         } catch (e) { }
 
@@ -108,7 +109,8 @@ module.exports = function (context) {
                 url: b.getString("url"),
                 icon: b.getString("icon"),
                 category: b.getString("category"),
-                order: b.getInt("order")
+                order: b.getInt("order"),
+                hidden: b.getBool("hidden")
             }));
         } catch (e) { }
 
