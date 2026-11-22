@@ -102,6 +102,18 @@ window.flameDashboard = function flameDashboard() {
             return '☁️';
         },
 
+        sanitizeIcon(markup, fallback = '') {
+            return typeof window.sanitizeIconHtml === 'function'
+                ? window.sanitizeIconHtml(markup, fallback)
+                : fallback;
+        },
+
+        safeUrl(rawUrl) {
+            return typeof window.safeHref === 'function'
+                ? window.safeHref(rawUrl)
+                : rawUrl || '#';
+        },
+
         handleSearchEnter() {
             if (this.searchQuery.trim()) {
                 const query = this.searchQuery.trim();
@@ -109,7 +121,7 @@ window.flameDashboard = function flameDashboard() {
 
                 const matchedApp = this.apps.find(a => !a.hidden && a.name.toLowerCase() === qLower);
                 if (matchedApp) {
-                    window.open(matchedApp.url, '_blank');
+                    window.open(this.safeUrl(matchedApp.url), '_blank');
                 } else {
                     window.open(`${this.searchEngine}${encodeURIComponent(query)}`, '_blank');
                 }
@@ -129,12 +141,13 @@ window.flameDashboard = function flameDashboard() {
         },
 
         hasBookmarks() {
-            return (this.bookmarksByCategory || []).some(cat => (cat.bookmarks || []).some(b => !b.hidden));
+            return (this.bookmarksByCategory || []).some(cat => !cat.hidden && (cat.bookmarks || []).some(b => !b.hidden));
         },
 
         filterBookmarks() {
             const q = (this.searchQuery || '').trim().toLowerCase();
             const visibleCategories = (this.bookmarksByCategory || [])
+                .filter(cat => !cat.hidden)
                 .map(cat => {
                     const allBookmarks = cat.bookmarks || [];
                     const visibleBookmarks = allBookmarks.filter(b => !b.hidden);
@@ -177,6 +190,14 @@ window.flameDashboard = function flameDashboard() {
                     this.notify('Name and URL are required.', 'warning');
                     return;
                 }
+                const safeUrl = typeof window.normalizeSafeUrl === 'function'
+                    ? window.normalizeSafeUrl(this.appForm.url)
+                    : this.appForm.url.trim();
+                if (!safeUrl) {
+                    this.notify('Please enter a valid http:// or https:// URL.', 'warning');
+                    return;
+                }
+                this.appForm.url = safeUrl;
                 const created = await this.pb.collection('applications').create({ ...this.appForm, user: this.userId });
                 this.apps.push({
                     id: created.id,
@@ -246,6 +267,14 @@ window.flameDashboard = function flameDashboard() {
                     this.notify('Name and URL are required.', 'warning');
                     return;
                 }
+                const safeUrl = typeof window.normalizeSafeUrl === 'function'
+                    ? window.normalizeSafeUrl(this.bookmarkForm.url)
+                    : this.bookmarkForm.url.trim();
+                if (!safeUrl) {
+                    this.notify('Please enter a valid http:// or https:// URL.', 'warning');
+                    return;
+                }
+                this.bookmarkForm.url = safeUrl;
                 if (!this.bookmarkForm.category) {
                     this.notify('Please select or create a category first.', 'warning');
                     return;

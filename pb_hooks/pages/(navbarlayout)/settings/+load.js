@@ -13,7 +13,11 @@ module.exports = function (context) {
         }
         const userFilter = "user = {:user}"
         const filterParams = { user: user.id }
-        const settings = common.getUserFlameSettings(user, { createIfMissing: true });
+        const existingSettings = context.locals ? context.locals.settings : null;
+        const settings =
+            existingSettings && existingSettings.id && existingSettings.id !== 'defaultsettings'
+                ? existingSettings
+                : common.getUserFlameSettings(user, { createIfMissing: true });
 
         let applications = [];
         try {
@@ -37,7 +41,8 @@ module.exports = function (context) {
                 id: cat.id,
                 user: cat.getString("user"),
                 name: cat.getString("name"),
-                order: cat.getInt("order")
+                order: cat.getInt("order"),
+                hidden: cat.getBool("hidden")
             }));
         } catch (e) { }
 

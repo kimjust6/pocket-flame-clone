@@ -1,13 +1,13 @@
 {
     "description": "DO NOT DELETE THIS FILE. This file is used to keep track of which files have been synced in the most recent deployment. If you delete this file a resync will need to be done (which can take a while) - read more: https://github.com/SamKirkland/FTP-Deploy-Action",
     "version": "1.0.0",
-    "generatedTime": 1795328250108,
+    "generatedTime": 1795328967374,
     "data": [
         {
             "type": "file",
             "name": "package.json",
-            "size": 2506,
-            "hash": "10ed8f7b672f2142f36bf889309d7bbb11c3a82af5057089e39f526c6c21e079"
+            "size": 2781,
+            "hash": "baee4033f7025cef6a95ca2dac2e5da73f48b044b54825211995ff2cc6be9891"
         },
         {
             "type": "file",
@@ -45,6 +45,18 @@
         },
         {
             "type": "file",
+            "name": "pb_public/js/settings-manager.js",
+            "size": 27195,
+            "hash": "505bce69f1c4453ee896a4f2af0464df5d51259999a3c2dc6431f5329edf739e"
+        },
+        {
+            "type": "file",
+            "name": "pb_public/js/sanitize-helpers.js",
+            "size": 2749,
+            "hash": "69b1ab1900d72e46fcf5debea0e917d0a24eb887dca07a2c4e839ea551016d29"
+        },
+        {
+            "type": "file",
             "name": "pb_public/js/profile-edit.js",
             "size": 643,
             "hash": "1de51440388d2bdc9ef92dca1ab090a3c80c52064b324cc602a6958837443a50"
@@ -54,6 +66,18 @@
             "name": "pb_public/js/kanban-app.js",
             "size": 54315,
             "hash": "b950bb307f90725b0eb6d44e1023497d93e3ba1ff54bd0974fa4bab201e454f5"
+        },
+        {
+            "type": "file",
+            "name": "pb_public/js/flame-dashboard.js",
+            "size": 12408,
+            "hash": "6341bdd9e998b71e8192b468e612173159206d4115303c1af1a9fe41307479f7"
+        },
+        {
+            "type": "file",
+            "name": "pb_migrations/1783800000_hide_bookmark_categories.js",
+            "size": 618,
+            "hash": "83891068a7f9d78460ba32aa4e37da68ec577fd8896c12271246393fddfc530a"
         },
         {
             "type": "file",
@@ -602,8 +626,8 @@
         {
             "type": "file",
             "name": "pb_hooks/pages/index.ejs",
-            "size": 29283,
-            "hash": "b46701351e9b93fc629f9ca5707fc81a986985b2269835baa1ebe45579b38ddb"
+            "size": 19241,
+            "hash": "737fc1ea6bf8fba3d4546f548fd82196a11738c1e7de881307a5fb1fa879ced2"
         },
         {
             "type": "folder",
@@ -618,8 +642,8 @@
         {
             "type": "file",
             "name": "pb_hooks/pages/app.css",
-            "size": 239273,
-            "hash": "a4b9106c28ff01f8c2b209840a163779b0ada07af1c897fd4a16f824f8b629e8"
+            "size": 239032,
+            "hash": "0c21f6b3c5121f870a9aa18a516f60324c39c2d28a6a9628505205d48c1d9af2"
         },
         {
             "type": "folder",
@@ -632,14 +656,14 @@
         {
             "type": "file",
             "name": "pb_hooks/pages/+middleware.js",
-            "size": 2388,
-            "hash": "786d20255ee556f61bd3aab87a09c81dbec39170f50986ef82cc1b7cc1699221"
+            "size": 572,
+            "hash": "fed623b738a276e6f951cd4740531e0fec3fd529f475a442402bf1cbb77a4606"
         },
         {
             "type": "file",
             "name": "pb_hooks/pages/+load.js",
-            "size": 6759,
-            "hash": "132eba11a9aa2f86b0b425b1285b98f790183bf39cea89230bc94b62f29202ce"
+            "size": 947,
+            "hash": "d3f37a81de4853bf8b08ce380b928a93e291c53996ffe6ea3b9ea5b1859b754e"
         },
         {
             "type": "file",
@@ -804,20 +828,20 @@
         {
             "type": "file",
             "name": "pb_hooks/pages/(navbarlayout)/index.ejs",
-            "size": 36865,
-            "hash": "d5856a1220a39f069cb031b793bfe9ba36a9ef897f66016711829296d4e4215d"
+            "size": 24996,
+            "hash": "29bee4b84bca9bd0be88427a91cf99b896cc94fc7bd26935e3ef925019a86f2f"
         },
         {
             "type": "file",
             "name": "pb_hooks/pages/(navbarlayout)/+middleware.js",
-            "size": 4542,
-            "hash": "e022d9247fabbe18a9c913d469951de928093eaa83b461b59cdc87d9badb355a"
+            "size": 2907,
+            "hash": "a2df1c4f7056fda97ca90d793c4a928c4b6907b6ee8efc36834215d4c79f4a34"
         },
         {
             "type": "file",
             "name": "pb_hooks/pages/(navbarlayout)/+load.js",
-            "size": 6760,
-            "hash": "eec9a47bf7e75b23bfa015c67ff774e47749f1b8f0121b6d348388ffa2ed9815"
+            "size": 947,
+            "hash": "d3f37a81de4853bf8b08ce380b928a93e291c53996ffe6ea3b9ea5b1859b754e"
         },
         {
             "type": "file",
@@ -828,14 +852,48 @@
         {
             "type": "file",
             "name": "pb_hooks/pages/(navbarlayout)/settings/index.ejs",
-            "size": 76064,
-            "hash": "2871f58b2e4434bde9b37a47194c1c095d206f87fdf7b317d77d0ebdd49bb93a"
+            "size": 3893,
+            "hash": "3f0dfd43c1cea63817dfc3643b56b5b6adc384144fb7be224dccbb891b41121a"
+        },
+        {
+            "type": "folder",
+            "name": "pb_hooks/pages/(navbarlayout)/settings/_private"
         },
         {
             "type": "file",
             "name": "pb_hooks/pages/(navbarlayout)/settings/+load.js",
-            "size": 5971,
-            "hash": "93be151559bf596a42ea7d4377fbed2378cda190854a342550ae08dfbfad1146"
+            "size": 2817,
+            "hash": "f3583f0393378c8a26868b4bbae50defe95349d377267c2c43f5ba219021edce"
+        },
+        {
+            "type": "file",
+            "name": "pb_hooks/pages/(navbarlayout)/settings/_private/settings-modals.ejs",
+            "size": 11080,
+            "hash": "22c92d346f9522ce00ab5e7e76b9b89f87e404a5b29fc95e6121aeb63682c638"
+        },
+        {
+            "type": "file",
+            "name": "pb_hooks/pages/(navbarlayout)/settings/_private/settings-general-tab.ejs",
+            "size": 14890,
+            "hash": "fae29791f2f7567100620ba9d8f8aee5e724406a8a8a13ebb20b23013f08ad5b"
+        },
+        {
+            "type": "file",
+            "name": "pb_hooks/pages/(navbarlayout)/settings/_private/settings-categories-tab.ejs",
+            "size": 5200,
+            "hash": "f536cad0d650d0519f0f927dbf01ba67bae1f80872e361edf78620da329ff6bc"
+        },
+        {
+            "type": "file",
+            "name": "pb_hooks/pages/(navbarlayout)/settings/_private/settings-bookmarks-tab.ejs",
+            "size": 7325,
+            "hash": "e8e82c8baab4d44e87ee334da8547fd7f138ce776baedc9fb841704bc8043bbb"
+        },
+        {
+            "type": "file",
+            "name": "pb_hooks/pages/(navbarlayout)/settings/_private/settings-apps-tab.ejs",
+            "size": 7003,
+            "hash": "2a673aa46a2e3c7b791f734b9f4114a63406729aa2b50c62c8269ef0362bda50"
         },
         {
             "type": "file",
@@ -954,8 +1012,8 @@
         {
             "type": "file",
             "name": "pb_hooks/lib/common.js",
-            "size": 2754,
-            "hash": "553158d23a90b989b9dc9c3420b32f0380a827a66494bec4046d4ca02e3a13fe"
+            "size": 9326,
+            "hash": "6a921a8176a3344c3b1fbe8eff3aec6bdffa104c31e7c82b5163bcdf93a89315"
         },
         {
             "type": "folder",

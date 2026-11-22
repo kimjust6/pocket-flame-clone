@@ -53,7 +53,7 @@ window.settingsManager = function settingsManager() {
         },
 
         appForm: { id: '', name: '', url: '', icon: '', description: '', order: 0, hidden: false },
-        categoryForm: { id: '', name: '', order: 0 },
+        categoryForm: { id: '', name: '', order: 0, hidden: false },
         bookmarkForm: { id: '', name: '', url: '', icon: '', category: '', order: 0, hidden: false },
 
         appModalOpen: false,
@@ -97,6 +97,12 @@ window.settingsManager = function settingsManager() {
             window.history.replaceState({}, '', `${url.pathname}?${url.searchParams.toString()}`);
         },
 
+        sanitizeIcon(markup, fallback = '') {
+            return typeof window.sanitizeIconHtml === 'function'
+                ? window.sanitizeIconHtml(markup, fallback)
+                : fallback;
+        },
+
         async saveSettings() {
             try {
                 const payload = { ...this.settings, user: this.userId };
@@ -104,7 +110,7 @@ window.settingsManager = function settingsManager() {
                     await this.pb.collection('flame_settings').update(this.settings.id, payload);
                 } else {
                     const existing = await this.pb.collection('flame_settings').getList(1, 1, {
-                        filter: `user = "${this.userId}"`
+                        filter: this.pb.filter('user = {:user}', { user: this.userId })
                     });
                     if (existing.items && existing.items.length > 0) {
                         const updated = await this.pb.collection('flame_settings').update(existing.items[0].id, payload);
@@ -360,7 +366,8 @@ window.settingsManager = function settingsManager() {
                 return {
                     user: this.userId,
                     name: item.name,
-                    order
+                    order,
+                    hidden: !!item.hidden
                 };
             }
 
@@ -425,6 +432,10 @@ window.settingsManager = function settingsManager() {
             return this.toggleItemHidden('applications', 'applications', app, 'Application');
         },
 
+        toggleCategoryHidden(cat) {
+            return this.toggleItemHidden('bookmark_categories', 'categories', cat, 'Category');
+        },
+
         toggleBookmarkHidden(bookmark) {
             return this.toggleItemHidden('bookmarks', 'bookmarks', bookmark, 'Bookmark');
         },
@@ -444,6 +455,14 @@ window.settingsManager = function settingsManager() {
                     this.showToast('Name and URL are required.', 'warning');
                     return;
                 }
+                const safeUrl = typeof window.normalizeSafeUrl === 'function'
+                    ? window.normalizeSafeUrl(this.appForm.url)
+                    : this.appForm.url.trim();
+                if (!safeUrl) {
+                    this.showToast('Please enter a valid http:// or https:// URL.', 'warning');
+                    return;
+                }
+                this.appForm.url = safeUrl;
                 if (this.appForm.id) {
                     const updated = await this.pb.collection('applications').update(this.appForm.id, { ...this.appForm, user: this.userId });
                     const idx = this.applications.findIndex(a => a.id === this.appForm.id);
@@ -494,9 +513,9 @@ window.settingsManager = function settingsManager() {
 
         openCategoryModal(cat = null) {
             if (cat) {
-                this.categoryForm = { ...cat };
+                this.categoryForm = { ...cat, hidden: !!cat.hidden };
             } else {
-                this.categoryForm = { id: '', user: this.userId, name: '', order: this.categories.length + 1 };
+                this.categoryForm = { id: '', user: this.userId, name: '', order: this.categories.length + 1, hidden: false };
             }
             this.categoryModalOpen = true;
         },
@@ -515,7 +534,8 @@ window.settingsManager = function settingsManager() {
                             id: updated.id,
                             user: updated.user || this.userId,
                             name: updated.name,
-                            order: updated.order
+                            order: updated.order,
+                            hidden: !!updated.hidden
                         });
                     }
                     this.showToast('Category updated successfully!', 'success');
@@ -525,7 +545,8 @@ window.settingsManager = function settingsManager() {
                         id: created.id,
                         user: created.user || this.userId,
                         name: created.name,
-                        order: created.order
+                        order: created.order,
+                        hidden: !!created.hidden
                     });
                     this.showToast('Category added successfully!', 'success');
                 }
@@ -571,6 +592,14 @@ window.settingsManager = function settingsManager() {
                     this.showToast('Name and URL are required.', 'warning');
                     return;
                 }
+                const safeUrl = typeof window.normalizeSafeUrl === 'function'
+                    ? window.normalizeSafeUrl(this.bookmarkForm.url)
+                    : this.bookmarkForm.url.trim();
+                if (!safeUrl) {
+                    this.showToast('Please enter a valid http:// or https:// URL.', 'warning');
+                    return;
+                }
+                this.bookmarkForm.url = safeUrl;
                 if (!this.bookmarkForm.category) {
                     this.showToast('Please create a bookmark category first.', 'warning');
                     return;

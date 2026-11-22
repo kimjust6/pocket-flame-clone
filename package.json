@@ -15,6 +15,8 @@
     "typegen": "node scripts/typegen.mjs",
     "check": "node scripts/check.mjs",
     "test": "node scripts/check.mjs",
+    "format": "prettier --write \"pb_hooks/**/*.ejs\" \"pb_public/js/*.js\" \"scripts/*.mjs\"",
+    "format:check": "prettier --check \"pb_hooks/**/*.ejs\" \"pb_public/js/*.js\" \"scripts/*.mjs\"",
     "postinstall": "patch-package",
     "start": "phio dev blinks"
   },

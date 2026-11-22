@@ -1,0 +1,104 @@
+    <!-- CATEGORIES TAB -->
+    <div x-show="activeTab === 'categories'" x-transition class="space-y-4">
+        <div class="mb-4 flex items-center justify-between">
+            <h2 class="text-base font-bold">Configure Bookmark Categories</h2>
+            <button
+                @click="openCategoryModal()"
+                class="btn btn-accent btn-xs font-bold text-[color:var(--color-background)]"
+            >
+                Add Category
+            </button>
+        </div>
+
+        <div
+            class="bg-[color:var(--color-primary)]/2 border-[color:var(--color-primary)]/10 overflow-x-auto rounded-xl border"
+        >
+            <table class="table table-zebra w-full text-sm">
+                <thead>
+                    <tr
+                        class="border-[color:var(--color-primary)]/10 border-b text-[color:var(--color-primary)] opacity-70"
+                    >
+                        <th>
+                            <button
+                                @click="sortBy('categories', 'order')"
+                                class="inline-flex items-center gap-1 hover:text-[color:var(--color-accent)]"
+                            >
+                                <span>Order</span>
+                                <span
+                                    x-text="sortIndicator('categories', 'order')"
+                                ></span>
+                            </button>
+                        </th>
+                        <th>
+                            <button
+                                @click="sortBy('categories', 'name')"
+                                class="inline-flex items-center gap-1 hover:text-[color:var(--color-accent)]"
+                            >
+                                <span>Name</span>
+                                <span
+                                    x-text="sortIndicator('categories', 'name')"
+                                ></span>
+                            </button>
+                        </th>
+                        <th class="text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template x-for="cat in sortedCategories()" :key="cat.id">
+                        <tr
+                            class="border-[color:var(--color-primary)]/5 border-b"
+                            :class="[dragRowClasses('categories', cat.id), cat.hidden ? 'opacity-50' : '']"
+                            :draggable="isOrderDragEnabled('categories')"
+                            @dragstart="onRowDragStart('categories', cat.id, $event)"
+                            @dragover="onRowDragOver('categories', cat.id, $event)"
+                            @drop="onRowDrop('categories', cat.id, $event)"
+                            @dragend="onRowDragEnd()"
+                        >
+                            <td
+                                class="text-xs font-bold"
+                                x-text="cat.order"
+                            ></td>
+                            <td class="text-sm font-semibold">
+                                <span x-text="cat.name"></span>
+                                <span
+                                    x-show="cat.hidden"
+                                    class="badge badge-ghost badge-xs ml-1.5 opacity-80"
+                                    >Hidden</span
+                                >
+                            </td>
+                            <td class="whitespace-nowrap text-right">
+                                <div class="inline-flex items-center justify-end gap-1">
+                                    <button
+                                        @click="toggleCategoryHidden(cat)"
+                                        class="btn btn-ghost btn-xs font-semibold opacity-70 hover:opacity-100"
+                                        x-text="cat.hidden ? 'Show' : 'Hide'"
+                                    ></button>
+                                    <button
+                                        @click="openCategoryModal(cat)"
+                                        class="btn btn-ghost btn-xs font-semibold text-[color:var(--color-accent)]"
+                                    >
+                                        Edit
+                                    </button>
+                                    <button
+                                        @click="deleteCategory(cat.id)"
+                                        class="btn btn-ghost btn-xs font-semibold text-red-500"
+                                    >
+                                        Delete
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </template>
+                    <tr x-show="categories.length === 0">
+                        <td
+                            colspan="3"
+                            class="py-6 text-center italic opacity-50"
+                        >
+                            No categories configured yet.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+

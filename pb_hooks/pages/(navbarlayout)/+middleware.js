@@ -15,7 +15,7 @@ module.exports = function (context) {
         return
     }
 
-    const settings = common.getUserFlameSettings(user);
+    const settings = common.getUserFlameSettings(user, { createIfMissing: true });
 
     if (context.locals) {
         context.locals.settings = settings;

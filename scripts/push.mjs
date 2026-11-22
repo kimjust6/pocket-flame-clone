@@ -18,6 +18,18 @@ function shellQuoteSingle(value) {
 const isWindows = process.platform === "win32";
 const workspaceRoot = process.cwd();
 
+const skipCheck = process.argv.includes("--skip-check");
+if (!skipCheck) {
+    const checkResult = spawnSync(process.execPath, ["scripts/check.mjs"], {
+        cwd: workspaceRoot,
+        stdio: "inherit",
+    });
+    if (checkResult.status !== 0) {
+        console.error("Pre-deploy checks failed. Aborting push.");
+        process.exit(checkResult.status ?? 1);
+    }
+}
+
 const targetCwd = isWindows ? toWslPath(workspaceRoot) : workspaceRoot;
 const deployCmd = `cd ${shellQuoteSingle(targetCwd)} && npx -y -p node@24 -p phio phio deploy --verbose blinks 2>&1`;
 

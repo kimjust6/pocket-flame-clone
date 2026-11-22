@@ -42,11 +42,11 @@
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
             <template x-for="app in filterApps()" :key="app.id">
-                <a :href="app.url" target="_blank" rel="noreferrer" 
+                <a :href="safeUrl(app.url)" target="_blank" rel="noreferrer" 
                    class="flex items-center gap-4 p-4 rounded-xl border border-[color:var(--color-primary)]/10 bg-[color:var(--color-primary)]/3 hover:bg-[color:var(--color-primary)]/5 hover:border-[color:var(--color-accent)]/30 transition-all group shadow-sm">
                     <!-- App Icon (SVG fallback) -->
                     <div class="w-10 h-10 flex-shrink-0 flex items-center justify-center text-[color:var(--color-accent)] group-hover:scale-105 transition-transform" 
-                         x-html="app.icon || `<svg class='w-6 h-6' fill='none' stroke='currentColor' viewBox='0 0 24 24'><path stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9'></path></svg>`">
+                         x-html="sanitizeIcon(app.icon, `<svg class='w-6 h-6' fill='none' stroke='currentColor' viewBox='0 0 24 24'><path stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9'></path></svg>`)">
                     </div>
                     <!-- App Details -->
                     <div class="min-w-0 flex-grow">
@@ -86,10 +86,10 @@
                         </div>
                         <div class="flex flex-col gap-2.5">
                             <template x-for="bookmark in cat.bookmarks" :key="bookmark.id">
-                                <a :href="bookmark.url" target="_blank" rel="noreferrer" 
+                                <a :href="safeUrl(bookmark.url)" target="_blank" rel="noreferrer" 
                                    class="flex items-center gap-3.5 py-2 px-3 rounded-lg hover:bg-[color:var(--color-primary)]/5 hover:text-[color:var(--color-accent)] transition-colors text-sm opacity-80 hover:opacity-100 group">
                                     <div class="w-5 h-5 flex-shrink-0 flex items-center justify-center text-[color:var(--color-primary)] group-hover:text-[color:var(--color-accent)] transition-colors" 
-                                         x-html="bookmark.icon || `<svg class='w-4 h-4' fill='none' stroke='currentColor' viewBox='0 0 24 24'><path stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1'></path></svg>`">
+                                         x-html="sanitizeIcon(bookmark.icon, `<svg class='w-4 h-4' fill='none' stroke='currentColor' viewBox='0 0 24 24'><path stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1'></path></svg>`)">
                                     </div>
                                     <span class="truncate font-medium" x-text="bookmark.name"></span>
                                 </a>
@@ -239,4 +239,5 @@
     searchEngine: locals.settings ? locals.settings.search_engine : "https://www.google.com/search?q="
 }) %>
 </script>
+<script src="/js/sanitize-helpers.js"></script>
 <script src="/js/flame-dashboard.js"></script>
