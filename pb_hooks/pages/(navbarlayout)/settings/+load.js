@@ -23,7 +23,9 @@ module.exports = function (context) {
             weather_lon: "-79.3832",
             weather_unit: "celsius",
             search_engine: "https://www.google.com/search?q=",
-            google_auth_max_age: 31536000
+            google_auth_max_age: 31536000,
+            hide_applications: false,
+            hide_bookmarks: false
         };
 
         try {
@@ -44,6 +46,8 @@ module.exports = function (context) {
                 record.set("weather_unit", settings.weather_unit);
                 record.set("search_engine", settings.search_engine);
                 record.set("google_auth_max_age", settings.google_auth_max_age);
+                record.set("hide_applications", settings.hide_applications);
+                record.set("hide_bookmarks", settings.hide_bookmarks);
                 $app.save(record);
             }
             if (record) {
@@ -60,7 +64,9 @@ module.exports = function (context) {
                     weather_lon: record.getString("weather_lon") || settings.weather_lon,
                     weather_unit: record.getString("weather_unit") || settings.weather_unit,
                     search_engine: record.getString("search_engine") || settings.search_engine,
-                    google_auth_max_age: record.getInt("google_auth_max_age") || settings.google_auth_max_age
+                    google_auth_max_age: record.getInt("google_auth_max_age") || settings.google_auth_max_age,
+                    hide_applications: record.getBool("hide_applications"),
+                    hide_bookmarks: record.getBool("hide_bookmarks")
                 };
             }
         } catch (e) {

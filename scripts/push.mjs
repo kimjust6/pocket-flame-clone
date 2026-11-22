@@ -42,8 +42,22 @@ const combined = `${stdout}\n${stderr}`;
 const deployDone = combined.includes("Deploy done!");
 const hasErrorBanner = combined.includes("an error occurred");
 
-if (result.status !== 0 && deployDone && !hasErrorBanner) {
-    process.exit(0);
+const deploySucceeded = result.status === 0 || (deployDone && !hasErrorBanner);
+if (!deploySucceeded) {
+    process.exit(result.status);
 }
 
-process.exit(result.status);
+const skipSchema = process.argv.includes("--skip-schema");
+if (!skipSchema) {
+    const syncCmd = `cd ${shellQuoteSingle(targetCwd)} && node scripts/sync-schema.mjs`;
+    const syncArgs = isWindows ? ["bash", "-lc", syncCmd] : ["-lc", syncCmd];
+    const syncResult = spawnSync(command, syncArgs, {
+        encoding: "utf8",
+        stdio: "inherit",
+    });
+    if (syncResult.status !== 0) {
+        process.exit(syncResult.status ?? 1);
+    }
+}
+
+process.exit(0);

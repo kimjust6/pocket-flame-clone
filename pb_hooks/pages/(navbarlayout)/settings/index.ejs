@@ -327,6 +327,48 @@
                 >
             </div>
 
+            <div class="divider opacity-10"></div>
+
+            <h2
+                class="mb-4 text-base font-bold text-[color:var(--color-accent)]"
+            >
+                Startpage Visibility
+            </h2>
+
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <label
+                    class="border-[color:var(--color-primary)]/10 bg-[color:var(--color-primary)]/2 flex cursor-pointer items-center justify-between gap-4 rounded-xl border p-4"
+                >
+                    <div>
+                        <span class="block text-sm font-semibold">Hide Applications</span>
+                        <span class="mt-0.5 block text-xs opacity-50"
+                            >Hide the Applications section on the startpage.</span
+                        >
+                    </div>
+                    <input
+                        type="checkbox"
+                        x-model="settings.hide_applications"
+                        class="toggle toggle-accent toggle-sm"
+                    />
+                </label>
+
+                <label
+                    class="border-[color:var(--color-primary)]/10 bg-[color:var(--color-primary)]/2 flex cursor-pointer items-center justify-between gap-4 rounded-xl border p-4"
+                >
+                    <div>
+                        <span class="block text-sm font-semibold">Hide Bookmarks</span>
+                        <span class="mt-0.5 block text-xs opacity-50"
+                            >Hide the Bookmarks section on the startpage.</span
+                        >
+                    </div>
+                    <input
+                        type="checkbox"
+                        x-model="settings.hide_bookmarks"
+                        class="toggle toggle-accent toggle-sm"
+                    />
+                </label>
+            </div>
+
             <div class="flex justify-end pt-4">
                 <button
                     type="submit"
@@ -971,7 +1013,9 @@
             weather_lon: "-79.3832",
             weather_unit: "celsius",
             search_engine: "https://www.google.com/search?q=",
-            google_auth_max_age: 31536000
+            google_auth_max_age: 31536000,
+            hide_applications: false,
+            hide_bookmarks: false
         };
         const settings = Object.assign({}, defaultSettings, initialData.settings || {});
         return window.withToastHelpers({

@@ -52,7 +52,7 @@
     </header>
 
     <!-- Applications Section -->
-    <section class="mb-12" x-show="filterApps().length > 0" x-transition>
+    <section class="mb-12" x-show="!hideApplications && filterApps().length > 0" x-transition>
         <div class="mb-6 flex items-center justify-between">
             <div class="flex items-center gap-3">
                 <h2
@@ -107,7 +107,7 @@
 
     <!-- Empty State for Apps -->
     <div
-        x-show="apps.length === 0"
+        x-show="!hideApplications && apps.length === 0"
         class="border-[color:var(--color-primary)]/10 mb-12 rounded-xl border border-dashed py-12 text-center"
     >
         <p class="mb-3 text-sm opacity-50">No applications configured yet.</p>
@@ -119,11 +119,11 @@
         </button>
     </div>
 
-    <div class="h-8 w-full"></div>
+    <div class="h-8 w-full" x-show="!hideApplications && !hideBookmarks"></div>
 
     <!-- Bookmarks Section -->
     <!-- Bookmarks Section -->
-    <section class="mb-12" x-show="filterBookmarks().length > 0" x-transition>
+    <section class="mb-12" x-show="!hideBookmarks && filterBookmarks().length > 0" x-transition>
         <div class="mb-6 flex items-center justify-between">
             <div class="flex items-center gap-3">
                 <h2
@@ -216,7 +216,7 @@
 
     <!-- Empty State for Bookmarks -->
     <div
-        x-show="categories.length === 0"
+        x-show="!hideBookmarks && categories.length === 0"
         class="border-[color:var(--color-primary)]/10 mb-12 rounded-xl border border-dashed py-12 text-center"
     >
         <p class="mb-3 text-sm opacity-50">No bookmark categories configured yet.</p>
@@ -503,7 +503,9 @@
 <%- JSON.stringify({
     apps: data.applications || [],
     categories: data.categories || [],
-    bookmarksByCategory: data.bookmarksByCategory || []
+    bookmarksByCategory: data.bookmarksByCategory || [],
+    hideApplications: !!(data.settings && data.settings.hide_applications),
+    hideBookmarks: !!(data.settings && data.settings.hide_bookmarks)
 }) %>
 </script>
 <script src="/js/toast-helper.js"></script>
@@ -515,6 +517,8 @@
             apps: initialData.apps || [],
             categories: initialData.categories || [],
             bookmarksByCategory: initialData.bookmarksByCategory || [],
+            hideApplications: !!initialData.hideApplications,
+            hideBookmarks: !!initialData.hideBookmarks,
             userId: '<%= locals.auth ? locals.auth.id : "" %>',
             lat: '<%= locals.settings ? locals.settings.weather_lat : "43.6532" %>',
             lon: '<%= locals.settings ? locals.settings.weather_lon : "-79.3832" %>',
