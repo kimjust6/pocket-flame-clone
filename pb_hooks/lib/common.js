@@ -15,9 +15,88 @@ const COLS = {
     SHORTHAND: 'shortHand'
 };
 
+const DEFAULT_FLAME_SETTINGS = {
+    id: 'defaultsettings',
+    color_primary: '#d9d9d9',
+    color_accent: '#50fbc2',
+    color_background: '#282525',
+    color_primary_light: '#0F172A',
+    color_accent_light: '#EAB308',
+    color_background_light: '#F8FAFC',
+    weather_lat: '43.6532',
+    weather_lon: '-79.3832',
+    weather_unit: 'celsius',
+    search_engine: 'https://www.google.com/search?q=',
+    google_auth_max_age: 31536000,
+    hide_applications: false,
+    hide_bookmarks: false
+};
+
+/**
+ * Load (and optionally create) a user's flame_settings record with defaults.
+ * @param {any} user - Authenticated user record
+ * @param {{ createIfMissing?: boolean }} [options]
+ * @returns {object} Normalized flame_settings object
+ */
+function getUserFlameSettings(user, options = {}) {
+    const defaults = { ...DEFAULT_FLAME_SETTINGS };
+    if (!user) return defaults;
+
+    try {
+        const records = $app.findRecordsByFilter('flame_settings', 'user = {:user}', '', 1, 0, { user: user.id });
+        let record = records && records.length ? records[0] : null;
+
+        if (!record && options.createIfMissing) {
+            const collection = $app.findCollectionByNameOrId('flame_settings');
+            record = new Record(collection);
+            record.set('user', user.id);
+            record.set('color_primary', defaults.color_primary);
+            record.set('color_accent', defaults.color_accent);
+            record.set('color_background', defaults.color_background);
+            record.set('color_primary_light', defaults.color_primary_light);
+            record.set('color_accent_light', defaults.color_accent_light);
+            record.set('color_background_light', defaults.color_background_light);
+            record.set('weather_lat', defaults.weather_lat);
+            record.set('weather_lon', defaults.weather_lon);
+            record.set('weather_unit', defaults.weather_unit);
+            record.set('search_engine', defaults.search_engine);
+            record.set('google_auth_max_age', defaults.google_auth_max_age);
+            record.set('hide_applications', defaults.hide_applications);
+            record.set('hide_bookmarks', defaults.hide_bookmarks);
+            $app.save(record);
+        }
+
+        if (record) {
+            return {
+                id: record.id,
+                user: record.getString('user') || user.id,
+                color_primary: record.getString('color_primary') || defaults.color_primary,
+                color_accent: record.getString('color_accent') || defaults.color_accent,
+                color_background: record.getString('color_background') || defaults.color_background,
+                color_primary_light: record.getString('color_primary_light') || defaults.color_primary_light,
+                color_accent_light: record.getString('color_accent_light') || defaults.color_accent_light,
+                color_background_light: record.getString('color_background_light') || defaults.color_background_light,
+                weather_lat: record.getString('weather_lat') || defaults.weather_lat,
+                weather_lon: record.getString('weather_lon') || defaults.weather_lon,
+                weather_unit: record.getString('weather_unit') || defaults.weather_unit,
+                search_engine: record.getString('search_engine') || defaults.search_engine,
+                google_auth_max_age: record.getInt('google_auth_max_age') || defaults.google_auth_max_age,
+                hide_applications: record.getBool('hide_applications'),
+                hide_bookmarks: record.getBool('hide_bookmarks')
+            };
+        }
+    } catch (e) {
+        console.error('[common.js] Failed to load flame_settings:', e);
+    }
+
+    return defaults;
+}
+
 module.exports = {
     TABLES,
     COLS,
+    DEFAULT_FLAME_SETTINGS,
+    getUserFlameSettings,
 
     /**
      * Format a date string or Date object to a human-readable format.

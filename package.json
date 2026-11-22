@@ -13,6 +13,8 @@
     "login": "phio login",
     "update": "pocketbase update",
     "typegen": "node scripts/typegen.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node scripts/check.mjs",
     "postinstall": "patch-package",
     "start": "phio dev blinks"
   },
