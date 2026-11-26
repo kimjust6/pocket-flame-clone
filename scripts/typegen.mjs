@@ -7,7 +7,9 @@ const missing = required.filter((key) => !process.env[key])
 
 if (missing.length) {
     console.error(`Missing required env vars: ${missing.join(', ')}`)
-    console.error('Create a .env file in the repo root (or set them in your shell) and try again.')
+    console.error(
+        'Create a .env file in the repo root (or set them in your shell) and try again.'
+    )
     process.exit(1)
 }
 
@@ -16,16 +18,20 @@ const result = spawnSync(
     'npx',
     [
         'pocketbase-typegen',
-        '-o', outFile,
-        '-u', process.env.PB_TYPEGEN_URL,
-        '--email', `"${process.env.PB_TYPEGEN_EMAIL}"`,
-        '-p', `"${process.env.PB_TYPEGEN_PASSWORD}"`
+        '-o',
+        outFile,
+        '-u',
+        process.env.PB_TYPEGEN_URL,
+        '--email',
+        `"${process.env.PB_TYPEGEN_EMAIL}"`,
+        '-p',
+        `"${process.env.PB_TYPEGEN_PASSWORD}"`,
     ],
     {
         stdio: 'inherit',
         shell: true,
         env: process.env,
-    },
+    }
 )
 
 process.exit(result.status ?? 1)

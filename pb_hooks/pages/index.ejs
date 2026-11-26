@@ -1,5 +1,2 @@
-<% if (locals.auth) { %>
-    <%- include('dashboard.ejs') %>
-<% } else { %>
-    <%- include('landing.ejs') %>
-<% } %>
+<% if (locals.auth) { %> <%- include('dashboard.ejs') %> <% } else { %> <%-
+include('landing.ejs') %> <% } %>

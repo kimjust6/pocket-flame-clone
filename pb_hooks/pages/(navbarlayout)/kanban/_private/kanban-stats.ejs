@@ -4,7 +4,7 @@
 >
     <!-- Combined Total Tasks & Subtasks -->
     <div
-        class="rounded-xl border border-base-300 bg-base-200/50 p-3.5 backdrop-blur-sm sm:p-4 md:flex-1 md:min-w-[150px]"
+        class="rounded-xl border border-base-300 bg-base-200/50 p-3.5 backdrop-blur-sm sm:p-4 md:min-w-[150px] md:flex-1"
     >
         <div
             class="flex items-center justify-between text-xs font-medium text-base-content/60"
@@ -36,16 +36,16 @@
     <!-- Dynamic Stage Totals -->
     <template x-for="st in sortedStages" :key="st.id || st.key">
         <div
-            class="rounded-xl border p-3.5 backdrop-blur-sm transition-all duration-200 sm:p-4 md:flex-1 md:min-w-[140px]"
+            class="rounded-xl border p-3.5 backdrop-blur-sm transition-all duration-200 sm:p-4 md:min-w-[140px] md:flex-1"
             :class="stageCardClass(st.color)"
         >
             <div
-                class="flex items-center gap-1.5 text-xs font-medium truncate"
+                class="flex items-center gap-1.5 truncate text-xs font-medium"
                 :class="stageTextClass(st.color)"
                 :title="st.name"
             >
                 <span
-                    class="h-2 w-2 rounded-full inline-block shrink-0"
+                    class="inline-block h-2 w-2 shrink-0 rounded-full"
                     :class="colorDotClass(st.color)"
                 ></span>
                 <span class="truncate" x-text="st.name">Stage</span>
@@ -67,4 +67,3 @@
         </div>
     </template>
 </div>
-

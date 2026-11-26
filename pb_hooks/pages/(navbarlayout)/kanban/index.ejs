@@ -124,7 +124,12 @@
     <%- JSON.stringify({
         todos: data.todos || [],
         stages: data.stages || [],
+        defaultStages: data.defaultStages || [],
         user: data.user || {}
     }) %>
 </script>
+<script src="/js/pb-client.js"></script>
+<script src="/js/kanban-helpers.js"></script>
+<script src="/js/kanban-sync.js"></script>
+<script src="/js/kanban-stages.js"></script>
 <script src="/js/kanban-app.js?v=<%= Date.now() %>"></script>

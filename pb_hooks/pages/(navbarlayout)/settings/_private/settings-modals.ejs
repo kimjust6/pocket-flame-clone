@@ -1,257 +1,263 @@
-    <!-- MODAL: APPLICATION DIALOG -->
-    <dialog
-        class="modal backdrop-blur-sm"
-        :class="{ 'modal-open': appModalOpen }"
+<!-- MODAL: APPLICATION DIALOG -->
+<dialog class="modal backdrop-blur-sm" :class="{ 'modal-open': appModalOpen }">
+    <div
+        class="border-[color:var(--color-primary)]/20 modal-box max-w-md rounded-xl border bg-[color:var(--color-background)] p-6 text-[color:var(--color-primary)] shadow-2xl"
     >
-        <div
-            class="border-[color:var(--color-primary)]/20 modal-box max-w-md rounded-xl border bg-[color:var(--color-background)] p-6 text-[color:var(--color-primary)] shadow-2xl"
-        >
-            <h3
-                class="mb-4 text-base font-bold text-[color:var(--color-accent)]"
-                x-text="appForm.id ? 'Edit Application' : 'Add Application'"
-            ></h3>
+        <h3
+            class="mb-4 text-base font-bold text-[color:var(--color-accent)]"
+            x-text="appForm.id ? 'Edit Application' : 'Add Application'"
+        ></h3>
 
-            <div class="space-y-4 text-xs">
-                <div>
-                    <label class="mb-1 block font-semibold uppercase opacity-60"
-                        >Name</label
-                    >
-                    <input
-                        type="text"
-                        x-model="appForm.name"
-                        placeholder="e.g. Portainer"
-                        class="border-[color:var(--color-primary)]/20 input input-sm input-bordered w-full bg-transparent text-sm"
-                    />
-                </div>
-                <div>
-                    <label class="mb-1 block font-semibold uppercase opacity-60"
-                        >URL</label
-                    >
-                    <input
-                        type="text"
-                        x-model="appForm.url"
-                        placeholder="https://..."
-                        class="border-[color:var(--color-primary)]/20 input input-sm input-bordered w-full bg-transparent text-sm"
-                    />
-                </div>
-                <div>
-                    <label class="mb-1 block font-semibold uppercase opacity-60"
-                        >SVG Icon Markup (Optional)</label
-                    >
-                    <textarea
-                        x-model="appForm.icon"
-                        rows="3"
-                        placeholder="<svg ...>...</svg>"
-                        class="border-[color:var(--color-primary)]/20 textarea textarea-bordered w-full bg-transparent font-mono text-sm"
-                    ></textarea>
-                </div>
-                <div>
-                    <label class="mb-1 block font-semibold uppercase opacity-60"
-                        >Subtext / Domain Description</label
-                    >
-                    <input
-                        type="text"
-                        x-model="appForm.description"
-                        placeholder="e.g. portainer.local"
-                        class="border-[color:var(--color-primary)]/20 input input-sm input-bordered w-full bg-transparent text-sm"
-                    />
-                </div>
-                <div>
-                    <label class="mb-1 block font-semibold uppercase opacity-60"
-                        >Sort Order</label
-                    >
-                    <input
-                        type="number"
-                        x-model.number="appForm.order"
-                        class="border-[color:var(--color-primary)]/20 input input-sm input-bordered w-full bg-transparent text-sm"
-                    />
-                </div>
-                <label class="flex cursor-pointer items-center justify-between pt-1">
-                    <span class="font-semibold uppercase opacity-60">Hide from Startpage</span>
-                    <input
-                        type="checkbox"
-                        x-model="appForm.hidden"
-                        class="toggle toggle-accent toggle-sm"
-                    />
-                </label>
-            </div>
-
-            <div class="modal-action mt-6 flex justify-end gap-2">
-                <button
-                    @click="appModalOpen = false"
-                    class="btn btn-ghost btn-sm"
+        <div class="space-y-4 text-xs">
+            <div>
+                <label class="mb-1 block font-semibold uppercase opacity-60"
+                    >Name</label
                 >
-                    Cancel
-                </button>
-                <button
-                    @click="saveApp()"
-                    class="btn btn-accent btn-sm font-bold text-[color:var(--color-background)]"
-                >
-                    Save
-                </button>
+                <input
+                    type="text"
+                    x-model="appForm.name"
+                    placeholder="e.g. Portainer"
+                    class="border-[color:var(--color-primary)]/20 input input-sm input-bordered w-full bg-transparent text-sm"
+                />
             </div>
+            <div>
+                <label class="mb-1 block font-semibold uppercase opacity-60"
+                    >URL</label
+                >
+                <input
+                    type="text"
+                    x-model="appForm.url"
+                    placeholder="https://..."
+                    class="border-[color:var(--color-primary)]/20 input input-sm input-bordered w-full bg-transparent text-sm"
+                />
+            </div>
+            <div>
+                <label class="mb-1 block font-semibold uppercase opacity-60"
+                    >SVG Icon Markup (Optional)</label
+                >
+                <textarea
+                    x-model="appForm.icon"
+                    rows="3"
+                    placeholder="<svg ...>...</svg>"
+                    class="border-[color:var(--color-primary)]/20 textarea textarea-bordered w-full bg-transparent font-mono text-sm"
+                ></textarea>
+            </div>
+            <div>
+                <label class="mb-1 block font-semibold uppercase opacity-60"
+                    >Subtext / Domain Description</label
+                >
+                <input
+                    type="text"
+                    x-model="appForm.description"
+                    placeholder="e.g. portainer.local"
+                    class="border-[color:var(--color-primary)]/20 input input-sm input-bordered w-full bg-transparent text-sm"
+                />
+            </div>
+            <div>
+                <label class="mb-1 block font-semibold uppercase opacity-60"
+                    >Sort Order</label
+                >
+                <input
+                    type="number"
+                    x-model.number="appForm.order"
+                    class="border-[color:var(--color-primary)]/20 input input-sm input-bordered w-full bg-transparent text-sm"
+                />
+            </div>
+            <label
+                class="flex cursor-pointer items-center justify-between pt-1"
+            >
+                <span class="font-semibold uppercase opacity-60"
+                    >Hide from Startpage</span
+                >
+                <input
+                    type="checkbox"
+                    x-model="appForm.hidden"
+                    class="toggle toggle-accent toggle-sm"
+                />
+            </label>
         </div>
-    </dialog>
 
-    <!-- MODAL: CATEGORY DIALOG -->
-    <dialog
-        class="modal backdrop-blur-sm"
-        :class="{ 'modal-open': categoryModalOpen }"
+        <div class="modal-action mt-6 flex justify-end gap-2">
+            <button @click="appModalOpen = false" class="btn btn-ghost btn-sm">
+                Cancel
+            </button>
+            <button
+                @click="saveApp()"
+                class="btn btn-accent btn-sm font-bold text-[color:var(--color-background)]"
+            >
+                Save
+            </button>
+        </div>
+    </div>
+</dialog>
+
+<!-- MODAL: CATEGORY DIALOG -->
+<dialog
+    class="modal backdrop-blur-sm"
+    :class="{ 'modal-open': categoryModalOpen }"
+>
+    <div
+        class="border-[color:var(--color-primary)]/20 modal-box max-w-sm rounded-xl border bg-[color:var(--color-background)] p-6 text-[color:var(--color-primary)] shadow-2xl"
     >
-        <div
-            class="border-[color:var(--color-primary)]/20 modal-box max-w-sm rounded-xl border bg-[color:var(--color-background)] p-6 text-[color:var(--color-primary)] shadow-2xl"
-        >
-            <h3
-                class="mb-4 text-base font-bold text-[color:var(--color-accent)]"
-                x-text="categoryForm.id ? 'Edit Category' : 'Add Category'"
-            ></h3>
+        <h3
+            class="mb-4 text-base font-bold text-[color:var(--color-accent)]"
+            x-text="categoryForm.id ? 'Edit Category' : 'Add Category'"
+        ></h3>
 
-            <div class="space-y-4 text-xs">
-                <div>
-                    <label class="mb-1 block font-semibold uppercase opacity-60"
-                        >Name</label
-                    >
-                    <input
-                        type="text"
-                        x-model="categoryForm.name"
-                        placeholder="e.g. Media"
-                        class="border-[color:var(--color-primary)]/20 input input-sm input-bordered w-full bg-transparent text-sm"
-                    />
-                </div>
-                <div>
-                    <label class="mb-1 block font-semibold uppercase opacity-60"
-                        >Sort Order</label
-                    >
-                    <input
-                        type="number"
-                        x-model.number="categoryForm.order"
-                        class="border-[color:var(--color-primary)]/20 input input-sm input-bordered w-full bg-transparent text-sm"
-                    />
-                </div>
-                <label class="flex cursor-pointer items-center justify-between pt-1">
-                    <span class="font-semibold uppercase opacity-60">Hide from Startpage</span>
-                    <input
-                        type="checkbox"
-                        x-model="categoryForm.hidden"
-                        class="toggle toggle-accent toggle-sm"
-                    />
-                </label>
-            </div>
-
-            <div class="modal-action mt-6 flex justify-end gap-2">
-                <button
-                    @click="categoryModalOpen = false"
-                    class="btn btn-ghost btn-sm"
+        <div class="space-y-4 text-xs">
+            <div>
+                <label class="mb-1 block font-semibold uppercase opacity-60"
+                    >Name</label
                 >
-                    Cancel
-                </button>
-                <button
-                    @click="saveCategory()"
-                    class="btn btn-accent btn-sm font-bold text-[color:var(--color-background)]"
-                >
-                    Save
-                </button>
+                <input
+                    type="text"
+                    x-model="categoryForm.name"
+                    placeholder="e.g. Media"
+                    class="border-[color:var(--color-primary)]/20 input input-sm input-bordered w-full bg-transparent text-sm"
+                />
             </div>
+            <div>
+                <label class="mb-1 block font-semibold uppercase opacity-60"
+                    >Sort Order</label
+                >
+                <input
+                    type="number"
+                    x-model.number="categoryForm.order"
+                    class="border-[color:var(--color-primary)]/20 input input-sm input-bordered w-full bg-transparent text-sm"
+                />
+            </div>
+            <label
+                class="flex cursor-pointer items-center justify-between pt-1"
+            >
+                <span class="font-semibold uppercase opacity-60"
+                    >Hide from Startpage</span
+                >
+                <input
+                    type="checkbox"
+                    x-model="categoryForm.hidden"
+                    class="toggle toggle-accent toggle-sm"
+                />
+            </label>
         </div>
-    </dialog>
 
-    <!-- MODAL: BOOKMARK DIALOG -->
-    <dialog
-        class="modal backdrop-blur-sm"
-        :class="{ 'modal-open': bookmarkModalOpen }"
+        <div class="modal-action mt-6 flex justify-end gap-2">
+            <button
+                @click="categoryModalOpen = false"
+                class="btn btn-ghost btn-sm"
+            >
+                Cancel
+            </button>
+            <button
+                @click="saveCategory()"
+                class="btn btn-accent btn-sm font-bold text-[color:var(--color-background)]"
+            >
+                Save
+            </button>
+        </div>
+    </div>
+</dialog>
+
+<!-- MODAL: BOOKMARK DIALOG -->
+<dialog
+    class="modal backdrop-blur-sm"
+    :class="{ 'modal-open': bookmarkModalOpen }"
+>
+    <div
+        class="border-[color:var(--color-primary)]/20 modal-box max-w-md rounded-xl border bg-[color:var(--color-background)] p-6 text-[color:var(--color-primary)] shadow-2xl"
     >
-        <div
-            class="border-[color:var(--color-primary)]/20 modal-box max-w-md rounded-xl border bg-[color:var(--color-background)] p-6 text-[color:var(--color-primary)] shadow-2xl"
-        >
-            <h3
-                class="mb-4 text-base font-bold text-[color:var(--color-accent)]"
-                x-text="bookmarkForm.id ? 'Edit Bookmark' : 'Add Bookmark'"
-            ></h3>
+        <h3
+            class="mb-4 text-base font-bold text-[color:var(--color-accent)]"
+            x-text="bookmarkForm.id ? 'Edit Bookmark' : 'Add Bookmark'"
+        ></h3>
 
-            <div class="space-y-4 text-xs">
-                <div>
-                    <label class="mb-1 block font-semibold uppercase opacity-60"
-                        >Category</label
-                    >
-                    <select
-                        x-model="bookmarkForm.category"
-                        class="border-[color:var(--color-primary)]/20 select select-bordered select-sm w-full bg-[color:var(--color-background)] text-sm"
-                    >
-                        <template x-for="cat in categories" :key="cat.id">
-                            <option
-                                :value="cat.id"
-                                x-text="cat.name"
-                                :selected="bookmarkForm.category === cat.id"
-                            ></option>
-                        </template>
-                    </select>
-                </div>
-                <div>
-                    <label class="mb-1 block font-semibold uppercase opacity-60"
-                        >Name</label
-                    >
-                    <input
-                        type="text"
-                        x-model="bookmarkForm.name"
-                        placeholder="e.g. Radarr"
-                        class="border-[color:var(--color-primary)]/20 input input-sm input-bordered w-full bg-transparent text-sm"
-                    />
-                </div>
-                <div>
-                    <label class="mb-1 block font-semibold uppercase opacity-60"
-                        >URL</label
-                    >
-                    <input
-                        type="text"
-                        x-model="bookmarkForm.url"
-                        placeholder="https://..."
-                        class="border-[color:var(--color-primary)]/20 input input-sm input-bordered w-full bg-transparent text-sm"
-                    />
-                </div>
-                <div>
-                    <label class="mb-1 block font-semibold uppercase opacity-60"
-                        >SVG Icon Markup (Optional)</label
-                    >
-                    <textarea
-                        x-model="bookmarkForm.icon"
-                        rows="3"
-                        placeholder="<svg ...>...</svg>"
-                        class="border-[color:var(--color-primary)]/20 textarea textarea-bordered w-full bg-transparent font-mono text-sm"
-                    ></textarea>
-                </div>
-                <div>
-                    <label class="mb-1 block font-semibold uppercase opacity-60"
-                        >Sort Order</label
-                    >
-                    <input
-                        type="number"
-                        x-model.number="bookmarkForm.order"
-                        class="border-[color:var(--color-primary)]/20 input input-sm input-bordered w-full bg-transparent text-sm"
-                    />
-                </div>
-                <label class="flex cursor-pointer items-center justify-between pt-1">
-                    <span class="font-semibold uppercase opacity-60">Hide from Startpage</span>
-                    <input
-                        type="checkbox"
-                        x-model="bookmarkForm.hidden"
-                        class="toggle toggle-accent toggle-sm"
-                    />
-                </label>
-            </div>
-
-            <div class="modal-action mt-6 flex justify-end gap-2">
-                <button
-                    @click="bookmarkModalOpen = false"
-                    class="btn btn-ghost btn-sm"
+        <div class="space-y-4 text-xs">
+            <div>
+                <label class="mb-1 block font-semibold uppercase opacity-60"
+                    >Category</label
                 >
-                    Cancel
-                </button>
-                <button
-                    @click="saveBookmark()"
-                    class="btn btn-accent btn-sm font-bold text-[color:var(--color-background)]"
+                <select
+                    x-model="bookmarkForm.category"
+                    class="border-[color:var(--color-primary)]/20 select select-bordered select-sm w-full bg-[color:var(--color-background)] text-sm"
                 >
-                    Save
-                </button>
+                    <template x-for="cat in categories" :key="cat.id">
+                        <option
+                            :value="cat.id"
+                            x-text="cat.name"
+                            :selected="bookmarkForm.category === cat.id"
+                        ></option>
+                    </template>
+                </select>
             </div>
+            <div>
+                <label class="mb-1 block font-semibold uppercase opacity-60"
+                    >Name</label
+                >
+                <input
+                    type="text"
+                    x-model="bookmarkForm.name"
+                    placeholder="e.g. Radarr"
+                    class="border-[color:var(--color-primary)]/20 input input-sm input-bordered w-full bg-transparent text-sm"
+                />
+            </div>
+            <div>
+                <label class="mb-1 block font-semibold uppercase opacity-60"
+                    >URL</label
+                >
+                <input
+                    type="text"
+                    x-model="bookmarkForm.url"
+                    placeholder="https://..."
+                    class="border-[color:var(--color-primary)]/20 input input-sm input-bordered w-full bg-transparent text-sm"
+                />
+            </div>
+            <div>
+                <label class="mb-1 block font-semibold uppercase opacity-60"
+                    >SVG Icon Markup (Optional)</label
+                >
+                <textarea
+                    x-model="bookmarkForm.icon"
+                    rows="3"
+                    placeholder="<svg ...>...</svg>"
+                    class="border-[color:var(--color-primary)]/20 textarea textarea-bordered w-full bg-transparent font-mono text-sm"
+                ></textarea>
+            </div>
+            <div>
+                <label class="mb-1 block font-semibold uppercase opacity-60"
+                    >Sort Order</label
+                >
+                <input
+                    type="number"
+                    x-model.number="bookmarkForm.order"
+                    class="border-[color:var(--color-primary)]/20 input input-sm input-bordered w-full bg-transparent text-sm"
+                />
+            </div>
+            <label
+                class="flex cursor-pointer items-center justify-between pt-1"
+            >
+                <span class="font-semibold uppercase opacity-60"
+                    >Hide from Startpage</span
+                >
+                <input
+                    type="checkbox"
+                    x-model="bookmarkForm.hidden"
+                    class="toggle toggle-accent toggle-sm"
+                />
+            </label>
         </div>
-    </dialog>
+
+        <div class="modal-action mt-6 flex justify-end gap-2">
+            <button
+                @click="bookmarkModalOpen = false"
+                class="btn btn-ghost btn-sm"
+            >
+                Cancel
+            </button>
+            <button
+                @click="saveBookmark()"
+                class="btn btn-accent btn-sm font-bold text-[color:var(--color-background)]"
+            >
+                Save
+            </button>
+        </div>
+    </div>
+</dialog>

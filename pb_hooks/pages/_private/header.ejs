@@ -65,23 +65,7 @@
                     class="avatar btn btn-circle btn-ghost"
                     @click="open = !open; if(!open) $el.blur()"
                 >
-                    <div
-                        class="w-10 overflow-hidden rounded-full ring ring-primary ring-offset-2 ring-offset-base-100 transition-all duration-200 hover:ring-accent"
-                    >
-                        <% if (auth.getString('avatar')) { %>
-                        <img
-                            src="<%= '/api/files/' + auth.collection().id + '/' + auth.id + '/' + auth.getString('avatar') %>"
-                            alt="User Avatar"
-                            class="h-full w-full object-cover"
-                        />
-                        <% } else { %>
-                        <span
-                            class="flex h-full w-full items-center justify-center bg-neutral text-xl font-bold text-neutral-content"
-                        >
-                            <%= auth.email().slice(0, 1).toUpperCase() %>
-                        </span>
-                        <% } %>
-                    </div>
+                    <%- include('user-avatar.ejs', { sizeClass: 'w-10' }) %>
                 </div>
                 <ul
                     tabindex="0"

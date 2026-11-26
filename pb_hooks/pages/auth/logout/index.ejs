@@ -1,5 +1,6 @@
 <script server>
-    response.header("Set-Cookie", "pb_auth=; Path=/; SameSite=Lax; Max-Age=0")
+    const httpHelpers = require(__hooks + '/lib/http-helpers.js')
+    response.header('Set-Cookie', httpHelpers.clearAuthCookieHeader())
     response.cookie('pb_auth', '')
     redirect('/')
 </script>

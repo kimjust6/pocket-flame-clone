@@ -65,12 +65,11 @@
         </button>
     </div>
 
-    <%- include('settings-general-tab.ejs') %>
-    <%- include('settings-apps-tab.ejs') %>
-    <%- include('settings-categories-tab.ejs') %>
-    <%- include('settings-bookmarks-tab.ejs') %>
-    <%- include('settings-modals.ejs') %>
-
+    <%- include('settings-general-tab.ejs') %> <%-
+    include('settings-apps-tab.ejs') %> <%-
+    include('settings-categories-tab.ejs') %> <%-
+    include('settings-bookmarks-tab.ejs') %> <%- include('settings-modals.ejs')
+    %>
 
     <div class="toast toast-end toast-bottom z-[100]">
         <template x-for="toast in toasts" :key="toast.id">
@@ -88,15 +87,17 @@
 </div>
 
 <script type="application/json" id="settings-dashboard-data">
-<%- JSON.stringify({
-    userId: locals.auth ? locals.auth.id : "",
-    settings: data.settings || {},
-    applications: data.applications || [],
-    categories: data.categories || [],
-    bookmarks: data.bookmarks || []
-}) %>
+    <%- JSON.stringify({
+        userId: locals.auth ? locals.auth.id : "",
+        settings: data.settings || {},
+        defaultSettings: data.defaultSettings || {},
+        applications: data.applications || [],
+        categories: data.categories || [],
+        bookmarks: data.bookmarks || []
+    }) %>
 </script>
+<script src="/js/pb-client.js"></script>
 <script src="/js/toast-helper.js"></script>
 <script src="/js/sanitize-helpers.js"></script>
+<script src="/js/settings-sort-drag.js"></script>
 <script src="/js/settings-manager.js"></script>
-

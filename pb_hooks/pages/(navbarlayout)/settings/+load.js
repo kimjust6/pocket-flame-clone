@@ -1,81 +1,47 @@
-const common = require(__hooks + '/lib/common.js');
+const flameRepo = require(__hooks + '/lib/flame-repository.js');
+const httpHelpers = require(__hooks + '/lib/http-helpers.js');
+const seo = require(__hooks + '/lib/seo.js');
 
 /**
  * Loader for the Settings page.
  * @type {import('pocketpages').PageDataLoaderFunc}
  */
-module.exports = function (context) {
+module.exports = httpHelpers.withAuth(function (context, user) {
+    const canonicalUrl = seo.getCanonicalUrl(context, '/settings');
+    const metadata = seo.buildMetadata({
+        title: 'Settings — Flame',
+        robots: 'noindex, nofollow',
+        canonicalUrl
+    });
+
     try {
-        const user = context.request.auth
-        if (!user) {
-            context.response.redirect('/login')
-            return
-        }
-        const userFilter = "user = {:user}"
-        const filterParams = { user: user.id }
         const existingSettings = context.locals ? context.locals.settings : null;
-        const settings =
-            existingSettings && existingSettings.id && existingSettings.id !== 'defaultsettings'
-                ? existingSettings
-                : common.getUserFlameSettings(user, { createIfMissing: true });
-
-        let applications = [];
-        try {
-            const appRecords = $app.findRecordsByFilter("applications", userFilter, "order, name", 200, 0, filterParams);
-            applications = appRecords.map(app => ({
-                id: app.id,
-                user: app.getString("user"),
-                name: app.getString("name"),
-                url: app.getString("url"),
-                icon: app.getString("icon"),
-                description: app.getString("description"),
-                order: app.getInt("order"),
-                hidden: app.getBool("hidden")
-            }));
-        } catch (e) { }
-
-        let categories = [];
-        try {
-            const catRecords = $app.findRecordsByFilter("bookmark_categories", userFilter, "order, name", 100, 0, filterParams);
-            categories = catRecords.map(cat => ({
-                id: cat.id,
-                user: cat.getString("user"),
-                name: cat.getString("name"),
-                order: cat.getInt("order"),
-                hidden: cat.getBool("hidden")
-            }));
-        } catch (e) { }
-
-        let bookmarks = [];
-        try {
-            const bRecords = $app.findRecordsByFilter("bookmarks", userFilter, "order, name", 1000, 0, filterParams);
-            bookmarks = (bRecords || []).map(b => ({
-                id: b.id,
-                user: b.getString("user"),
-                name: b.getString("name"),
-                url: b.getString("url"),
-                icon: b.getString("icon"),
-                category: b.getString("category"),
-                order: b.getInt("order"),
-                hidden: b.getBool("hidden")
-            }));
-        } catch (e) { }
+        const settings = flameRepo.getUserFlameSettings(user, {
+            createIfMissing: true,
+            existingSettings
+        });
 
         return {
             isHome: false,
             settings,
-            applications,
-            categories,
-            bookmarks
+            defaultSettings: flameRepo.DEFAULT_FLAME_SETTINGS,
+            applications: flameRepo.getUserApplications(user.id),
+            categories: flameRepo.getUserBookmarkCategories(user.id),
+            bookmarks: flameRepo.getUserBookmarks(user.id),
+            canonicalUrl,
+            metadata
         };
     } catch (e) {
-        console.error("Failed in settings loader:", e);
+        console.error('Failed in settings loader:', e);
         return {
             isHome: false,
             settings: {},
+            defaultSettings: flameRepo.DEFAULT_FLAME_SETTINGS,
             applications: [],
             categories: [],
-            bookmarks: []
+            bookmarks: [],
+            canonicalUrl,
+            metadata
         };
     }
-}
+});

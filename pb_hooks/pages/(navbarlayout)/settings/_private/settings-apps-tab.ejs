@@ -1,141 +1,132 @@
-    <!-- APPLICATIONS TAB -->
-    <div x-show="activeTab === 'apps'" x-transition class="space-y-4">
-        <div class="mb-4 flex items-center justify-between">
-            <h2 class="text-base font-bold">Configure Application Cards</h2>
-            <button
-                @click="openAppModal()"
-                class="btn btn-accent btn-xs font-bold text-[color:var(--color-background)]"
-            >
-                Add Application
-            </button>
-        </div>
-
-        <div
-            class="bg-[color:var(--color-primary)]/2 border-[color:var(--color-primary)]/10 overflow-x-auto rounded-xl border"
+<!-- APPLICATIONS TAB -->
+<div x-show="activeTab === 'apps'" x-transition class="space-y-4">
+    <div class="mb-4 flex items-center justify-between">
+        <h2 class="text-base font-bold">Configure Application Cards</h2>
+        <button
+            @click="openAppModal()"
+            class="btn btn-accent btn-xs font-bold text-[color:var(--color-background)]"
         >
-            <table class="table table-zebra w-full text-sm">
-                <thead>
-                    <tr
-                        class="border-[color:var(--color-primary)]/10 border-b text-[color:var(--color-primary)] opacity-70"
-                    >
-                        <th>
-                            <button
-                                @click="sortBy('apps', 'order')"
-                                class="inline-flex items-center gap-1 hover:text-[color:var(--color-accent)]"
-                            >
-                                <span>Order</span>
-                                <span
-                                    x-text="sortIndicator('apps', 'order')"
-                                ></span>
-                            </button>
-                        </th>
-                        <th>Icon</th>
-                        <th>
-                            <button
-                                @click="sortBy('apps', 'name')"
-                                class="inline-flex items-center gap-1 hover:text-[color:var(--color-accent)]"
-                            >
-                                <span>Name</span>
-                                <span
-                                    x-text="sortIndicator('apps', 'name')"
-                                ></span>
-                            </button>
-                        </th>
-                        <th>
-                            <button
-                                @click="sortBy('apps', 'url')"
-                                class="inline-flex items-center gap-1 hover:text-[color:var(--color-accent)]"
-                            >
-                                <span>URL</span>
-                                <span
-                                    x-text="sortIndicator('apps', 'url')"
-                                ></span>
-                            </button>
-                        </th>
-                        <th>
-                            <button
-                                @click="sortBy('apps', 'description')"
-                                class="inline-flex items-center gap-1 hover:text-[color:var(--color-accent)]"
-                            >
-                                <span>Description</span>
-                                <span
-                                    x-text="sortIndicator('apps', 'description')"
-                                ></span>
-                            </button>
-                        </th>
-                        <th class="text-right">Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <template x-for="app in sortedApplications()" :key="app.id">
-                        <tr
-                            class="border-[color:var(--color-primary)]/5 border-b"
-                            :class="[dragRowClasses('apps', app.id), app.hidden ? 'opacity-50' : '']"
-                            :draggable="isOrderDragEnabled('apps')"
-                            @dragstart="onRowDragStart('apps', app.id, $event)"
-                            @dragover="onRowDragOver('apps', app.id, $event)"
-                            @drop="onRowDrop('apps', app.id, $event)"
-                            @dragend="onRowDragEnd()"
-                        >
-                            <td
-                                class="text-xs font-bold"
-                                x-text="app.order"
-                            ></td>
-                            <td>
-                                <div
-                                    class="flex h-6 w-6 items-center justify-center text-[color:var(--color-accent)]"
-                                    x-html="sanitizeIcon(app.icon, '🔗')"
-                                ></div>
-                            </td>
-                            <td class="text-sm font-semibold">
-                                <span x-text="app.name"></span>
-                                <span
-                                    x-show="app.hidden"
-                                    class="badge badge-ghost badge-xs ml-1.5 opacity-80"
-                                    >Hidden</span
-                                >
-                            </td>
-                            <td
-                                class="max-w-[200px] truncate font-mono text-xs opacity-70"
-                                x-text="app.url"
-                            ></td>
-                            <td
-                                class="text-xs opacity-60"
-                                x-text="app.description || '-'"
-                            ></td>
-                            <td class="whitespace-nowrap text-right">
-                                <div class="inline-flex items-center justify-end gap-1">
-                                    <button
-                                        @click="toggleAppHidden(app)"
-                                        class="btn btn-ghost btn-xs font-semibold opacity-70 hover:opacity-100"
-                                        x-text="app.hidden ? 'Show' : 'Hide'"
-                                    ></button>
-                                    <button
-                                        @click="openAppModal(app)"
-                                        class="btn btn-ghost btn-xs font-semibold text-[color:var(--color-accent)]"
-                                    >
-                                        Edit
-                                    </button>
-                                    <button
-                                        @click="deleteApp(app.id)"
-                                        class="btn btn-ghost btn-xs font-semibold text-red-500"
-                                    >
-                                        Delete
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
-                    </template>
-                    <tr x-show="applications.length === 0">
-                        <td
-                            colspan="6"
-                            class="py-6 text-center italic opacity-50"
-                        >
-                            No applications configured yet.
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
+            Add Application
+        </button>
     </div>
 
+    <div
+        class="bg-[color:var(--color-primary)]/2 border-[color:var(--color-primary)]/10 overflow-x-auto rounded-xl border"
+    >
+        <table class="table table-zebra w-full text-sm">
+            <thead>
+                <tr
+                    class="border-[color:var(--color-primary)]/10 border-b text-[color:var(--color-primary)] opacity-70"
+                >
+                    <th>
+                        <button
+                            @click="sortBy('apps', 'order')"
+                            class="inline-flex items-center gap-1 hover:text-[color:var(--color-accent)]"
+                        >
+                            <span>Order</span>
+                            <span
+                                x-text="sortIndicator('apps', 'order')"
+                            ></span>
+                        </button>
+                    </th>
+                    <th>Icon</th>
+                    <th>
+                        <button
+                            @click="sortBy('apps', 'name')"
+                            class="inline-flex items-center gap-1 hover:text-[color:var(--color-accent)]"
+                        >
+                            <span>Name</span>
+                            <span x-text="sortIndicator('apps', 'name')"></span>
+                        </button>
+                    </th>
+                    <th>
+                        <button
+                            @click="sortBy('apps', 'url')"
+                            class="inline-flex items-center gap-1 hover:text-[color:var(--color-accent)]"
+                        >
+                            <span>URL</span>
+                            <span x-text="sortIndicator('apps', 'url')"></span>
+                        </button>
+                    </th>
+                    <th>
+                        <button
+                            @click="sortBy('apps', 'description')"
+                            class="inline-flex items-center gap-1 hover:text-[color:var(--color-accent)]"
+                        >
+                            <span>Description</span>
+                            <span
+                                x-text="sortIndicator('apps', 'description')"
+                            ></span>
+                        </button>
+                    </th>
+                    <th class="text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <template x-for="app in sortedApplications()" :key="app.id">
+                    <tr
+                        class="border-[color:var(--color-primary)]/5 border-b"
+                        :class="[dragRowClasses('apps', app.id), app.hidden ? 'opacity-50' : '']"
+                        :draggable="isOrderDragEnabled('apps')"
+                        @dragstart="onRowDragStart('apps', app.id, $event)"
+                        @dragover="onRowDragOver('apps', app.id, $event)"
+                        @drop="onRowDrop('apps', app.id, $event)"
+                        @dragend="onRowDragEnd()"
+                    >
+                        <td class="text-xs font-bold" x-text="app.order"></td>
+                        <td>
+                            <div
+                                class="flex h-6 w-6 items-center justify-center text-[color:var(--color-accent)]"
+                                x-html="sanitizeIcon(app.icon, '🔗')"
+                            ></div>
+                        </td>
+                        <td class="text-sm font-semibold">
+                            <span x-text="app.name"></span>
+                            <span
+                                x-show="app.hidden"
+                                class="badge badge-ghost badge-xs ml-1.5 opacity-80"
+                                >Hidden</span
+                            >
+                        </td>
+                        <td
+                            class="max-w-[200px] truncate font-mono text-xs opacity-70"
+                            x-text="app.url"
+                        ></td>
+                        <td
+                            class="text-xs opacity-60"
+                            x-text="app.description || '-'"
+                        ></td>
+                        <td class="whitespace-nowrap text-right">
+                            <div
+                                class="inline-flex items-center justify-end gap-1"
+                            >
+                                <button
+                                    @click="toggleAppHidden(app)"
+                                    class="btn btn-ghost btn-xs font-semibold opacity-70 hover:opacity-100"
+                                    x-text="app.hidden ? 'Show' : 'Hide'"
+                                ></button>
+                                <button
+                                    @click="openAppModal(app)"
+                                    class="btn btn-ghost btn-xs font-semibold text-[color:var(--color-accent)]"
+                                >
+                                    Edit
+                                </button>
+                                <button
+                                    @click="deleteApp(app.id)"
+                                    class="btn btn-ghost btn-xs font-semibold text-red-500"
+                                >
+                                    Delete
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </template>
+                <tr x-show="applications.length === 0">
+                    <td colspan="6" class="py-6 text-center italic opacity-50">
+                        No applications configured yet.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

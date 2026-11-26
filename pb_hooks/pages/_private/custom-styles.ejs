@@ -1,26 +1,30 @@
-<%
-    const s = (locals.settings || (locals.data && locals.data.settings) || {});
-    const bgLight = s.color_background_light || '#F8FAFC';
-    const priLight = s.color_primary_light || '#0F172A';
-    const accLight = s.color_accent_light || '#EAB308';
-
-    const bgDark = s.color_background || '#282525';
-    const priDark = s.color_primary || '#d9d9d9';
-    const accDark = s.color_accent || '#50fbc2';
-%>
+<% const safeCssColor = (val, fallback) => { if (typeof val !== 'string') return
+fallback; const trimmed = val.trim(); return
+/^#([0-9a-fA-F]{3,8})$/.test(trimmed) ||
+/^(rgb|hsl)a?\([0-9.,%\s]+\)$/.test(trimmed) ? trimmed : fallback; }; const s =
+(locals.settings || (locals.data && locals.data.settings) || {}); const bgLight
+= safeCssColor(s.color_background_light, '#F8FAFC'); const priLight =
+safeCssColor(s.color_primary_light, '#0F172A'); const accLight =
+safeCssColor(s.color_accent_light, '#EAB308'); const bgDark =
+safeCssColor(s.color_background, '#282525'); const priDark =
+safeCssColor(s.color_primary, '#d9d9d9'); const accDark =
+safeCssColor(s.color_accent, '#50fbc2'); %>
 <style>
     [x-cloak] {
         display: none !important;
     }
 
     /* System / Custom Variables for Light and Dark modes */
-    :root, html:not(.dark), [data-theme="flamelight"] {
+    :root,
+    html:not(.dark),
+    [data-theme='flamelight'] {
         --color-background: <%= bgLight %>;
         --color-primary: <%= priLight %>;
         --color-accent: <%= accLight %>;
     }
 
-    html.dark, [data-theme="yellowdark"] {
+    html.dark,
+    [data-theme='yellowdark'] {
         --color-background: <%= bgDark %>;
         --color-primary: <%= priDark %>;
         --color-accent: <%= accDark %>;
@@ -37,7 +41,9 @@
         background-color: var(--color-background);
         color: var(--color-primary);
         background-attachment: fixed;
-        transition: background-color 0.3s ease, color 0.3s ease;
+        transition:
+            background-color 0.3s ease,
+            color 0.3s ease;
     }
 
     /* Form input contrast fixes for Light Theme */
@@ -46,7 +52,7 @@
     html:not(.dark) textarea {
         color: var(--color-primary);
     }
-    
+
     html:not(.dark) ::placeholder {
         color: var(--color-primary);
         opacity: 0.55;
@@ -64,23 +70,31 @@
 
     .glass-surface {
         background:
-            radial-gradient(circle at 20% 20%,
+            radial-gradient(
+                circle at 20% 20%,
                 rgba(234, 179, 8, 0.08),
-                transparent 32%),
-            radial-gradient(circle at 80% 0%,
+                transparent 32%
+            ),
+            radial-gradient(
+                circle at 80% 0%,
                 rgba(245, 158, 11, 0.06),
-                transparent 34%),
+                transparent 34%
+            ),
             rgba(255, 255, 255, 0.9);
     }
 
     .dark .glass-surface {
         background:
-            radial-gradient(circle at 20% 20%,
+            radial-gradient(
+                circle at 20% 20%,
                 rgba(139, 92, 246, 0.18),
-                transparent 32%),
-            radial-gradient(circle at 80% 0%,
+                transparent 32%
+            ),
+            radial-gradient(
+                circle at 80% 0%,
                 rgba(129, 140, 248, 0.14),
-                transparent 34%),
+                transparent 34%
+            ),
             rgba(15, 23, 42, 0.82);
     }
 </style>

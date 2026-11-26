@@ -1,1 +1,1 @@
-import "./push.mjs";
+import './push.mjs'

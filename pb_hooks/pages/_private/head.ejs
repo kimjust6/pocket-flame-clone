@@ -5,37 +5,44 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Dancing+Script:wght@700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
-    rel="stylesheet" />
+    rel="stylesheet"
+/>
 
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+/>
+<script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+></script>
 
 <!-- PocketBase SDK for realtime subscriptions -->
-<script src="https://unpkg.com/pocketbase@0.21.1/dist/pocketbase.umd.js"></script>
+<script
+    src="https://unpkg.com/pocketbase@0.21.1/dist/pocketbase.umd.js"
+    integrity="sha384-+MyBea+RahwXv0hLju2Rci+6FIZAsrEFpheVLaue0bx7smOLs4Y4+7PfCAelkQFE"
+    crossorigin="anonymous"
+></script>
 
 <% if (data.canonicalUrl) { %>
-    <link rel="canonical" href="<%= data.canonicalUrl %>" />
+<link rel="canonical" href="<%= data.canonicalUrl %>" />
+<% } %> <% if (data.metadata) { %> <% data.metadata.forEach(function(tag) { %>
+<% if (tag.name.startsWith('og:')) { %>
+<meta property="<%= tag.name %>" content="<%= tag.content %>" />
+<% } else { %>
+<meta name="<%= tag.name %>" content="<%= tag.content %>" />
+<% } %> <% }); %> <% } %> <% if (data.jsonLd) { %>
+<script type="application/ld+json">
+    <%- JSON.stringify(data.jsonLd) %>
+</script>
 <% } %>
 
-<% if (data.metadata) { %>
-    <% data.metadata.forEach(function(tag) { %>
-        <% if (tag.name.startsWith('og:')) { %>
-            <meta property="<%= tag.name %>" content="<%= tag.content %>" />
-        <% } else { %>
-            <meta name="<%= tag.name %>" content="<%= tag.content %>" />
-        <% } %>
-    <% }); %>
-<% } %>
+<title>
+    <%= data.metadata?.find(x=> x.name === 'title')?.content || 'Flame' %>
+</title>
 
-<% if (data.jsonLd) { %>
-    <script type="application/ld+json"><%- JSON.stringify(data.jsonLd) %></script>
-<% } %>
-
-                            <title>
-                                <%= data.metadata?.find(x=> x.name === 'title')?.content || 'Flame' %>
-                            </title>
-
-                            <link href="<%=asset('/app.css')%>" rel="stylesheet" />
-                            <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
+<link href="<%=asset('/app.css')%>" rel="stylesheet" />
+<link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
