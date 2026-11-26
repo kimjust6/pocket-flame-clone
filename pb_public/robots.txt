@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /settings
+Disallow: /profile
+Disallow: /kanban
+Disallow: /auth/
+Disallow: /api/
+
+Sitemap: https://link.jkim.win/sitemap.xml

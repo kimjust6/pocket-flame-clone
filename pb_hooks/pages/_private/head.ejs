@@ -15,6 +15,10 @@
 <!-- PocketBase SDK for realtime subscriptions -->
 <script src="https://unpkg.com/pocketbase@0.21.1/dist/pocketbase.umd.js"></script>
 
+<% if (data.canonicalUrl) { %>
+    <link rel="canonical" href="<%= data.canonicalUrl %>" />
+<% } %>
+
 <% if (data.metadata) { %>
     <% data.metadata.forEach(function(tag) { %>
         <% if (tag.name.startsWith('og:')) { %>
@@ -23,6 +27,10 @@
             <meta name="<%= tag.name %>" content="<%= tag.content %>" />
         <% } %>
     <% }); %>
+<% } %>
+
+<% if (data.jsonLd) { %>
+    <script type="application/ld+json"><%- JSON.stringify(data.jsonLd) %></script>
 <% } %>
 
                             <title>
