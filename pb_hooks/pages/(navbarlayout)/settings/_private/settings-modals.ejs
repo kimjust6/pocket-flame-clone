@@ -1,5 +1,9 @@
 <!-- MODAL: APPLICATION DIALOG -->
-<dialog class="modal backdrop-blur-sm" :class="{ 'modal-open': appModalOpen }">
+<dialog
+    class="modal backdrop-blur-sm"
+    :class="{ 'modal-open': appModalOpen }"
+    @keydown.escape.window="appModalOpen = false"
+>
     <div
         class="border-[color:var(--color-primary)]/20 modal-box max-w-md rounded-xl border bg-[color:var(--color-background)] p-6 text-[color:var(--color-primary)] shadow-2xl"
     >
@@ -95,6 +99,7 @@
 <dialog
     class="modal backdrop-blur-sm"
     :class="{ 'modal-open': categoryModalOpen }"
+    @keydown.escape.window="categoryModalOpen = false"
 >
     <div
         class="border-[color:var(--color-primary)]/20 modal-box max-w-sm rounded-xl border bg-[color:var(--color-background)] p-6 text-[color:var(--color-primary)] shadow-2xl"
@@ -161,6 +166,7 @@
 <dialog
     class="modal backdrop-blur-sm"
     :class="{ 'modal-open': bookmarkModalOpen }"
+    @keydown.escape.window="bookmarkModalOpen = false"
 >
     <div
         class="border-[color:var(--color-primary)]/20 modal-box max-w-md rounded-xl border bg-[color:var(--color-background)] p-6 text-[color:var(--color-primary)] shadow-2xl"

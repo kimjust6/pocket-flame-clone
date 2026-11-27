@@ -1,0 +1,328 @@
+<% const previewApps = [ { x: 56, w: 198, titleW: 88, subW: 112 }, { x: 272, w:
+198, titleW: 96, subW: 104 }, { x: 488, w: 198, titleW: 82, subW: 116 }, { x:
+704, w: 200, titleW: 92, subW: 108 } ]; const previewCols = [ { x: 56, titleW:
+110, rows: [140, 116, 156] }, { x: 346, titleW: 96, rows: [132, 152, 108] }, {
+x: 636, titleW: 124, rows: [144, 118, 136] } ]; %>
+<!-- Vector Wireframe / Skeleton Preview of the Flame Startpage -->
+<section
+    aria-label="Flame startpage preview"
+    class="relative z-10 mx-auto max-w-5xl px-6 pb-20"
+>
+    <div
+        class="overflow-hidden rounded-2xl border border-base-content/10 bg-base-100/75 shadow-2xl backdrop-blur-md"
+    >
+        <svg
+            viewBox="0 0 960 540"
+            class="h-auto w-full text-base-content"
+            role="img"
+            aria-label="Flame startpage dashboard wireframe preview"
+            xmlns="http://www.w3.org/2000/svg"
+        >
+            <!-- Window Chrome -->
+            <rect
+                x="0"
+                y="0"
+                width="960"
+                height="40"
+                fill="currentColor"
+                fill-opacity="0.04"
+            />
+            <line
+                x1="0"
+                y1="40"
+                x2="960"
+                y2="40"
+                stroke="currentColor"
+                stroke-opacity="0.1"
+                stroke-width="1"
+            />
+            <circle
+                cx="24"
+                cy="20"
+                r="5"
+                fill="currentColor"
+                fill-opacity="0.22"
+            />
+            <circle
+                cx="42"
+                cy="20"
+                r="5"
+                fill="currentColor"
+                fill-opacity="0.16"
+            />
+            <circle
+                cx="60"
+                cy="20"
+                r="5"
+                fill="currentColor"
+                fill-opacity="0.12"
+            />
+            <rect
+                x="350"
+                y="11"
+                width="260"
+                height="18"
+                rx="9"
+                fill="currentColor"
+                fill-opacity="0.06"
+            />
+
+            <!-- Search Bar Skeleton with Magnifying Glass Icon -->
+            <rect
+                x="310"
+                y="64"
+                width="340"
+                height="34"
+                rx="8"
+                fill="currentColor"
+                fill-opacity="0.05"
+                stroke="currentColor"
+                stroke-opacity="0.14"
+                stroke-width="1"
+            />
+            <circle
+                cx="330"
+                cy="80"
+                r="5.5"
+                fill="none"
+                stroke="currentColor"
+                stroke-opacity="0.35"
+                stroke-width="1.5"
+            />
+            <line
+                x1="334"
+                y1="84"
+                x2="338"
+                y2="88"
+                stroke="currentColor"
+                stroke-opacity="0.35"
+                stroke-width="1.5"
+                stroke-linecap="round"
+            />
+            <rect
+                x="440"
+                y="77"
+                width="80"
+                height="8"
+                rx="4"
+                fill="currentColor"
+                fill-opacity="0.22"
+            />
+
+            <!-- Header Greeting & Weather Skeleton -->
+            <rect
+                x="56"
+                y="124"
+                width="130"
+                height="10"
+                rx="5"
+                fill="currentColor"
+                fill-opacity="0.2"
+            />
+            <rect
+                x="56"
+                y="144"
+                width="240"
+                height="24"
+                rx="6"
+                fill="currentColor"
+                fill-opacity="0.7"
+            />
+            <rect
+                x="732"
+                y="134"
+                width="80"
+                height="30"
+                rx="10"
+                fill="currentColor"
+                fill-opacity="0.06"
+                stroke="currentColor"
+                stroke-opacity="0.12"
+            />
+            <circle
+                cx="749"
+                cy="149"
+                r="5"
+                class="text-primary"
+                fill="currentColor"
+                fill-opacity="0.65"
+            />
+            <rect
+                x="761"
+                y="145"
+                width="38"
+                height="8"
+                rx="4"
+                fill="currentColor"
+                fill-opacity="0.3"
+            />
+            <rect
+                x="824"
+                y="134"
+                width="80"
+                height="30"
+                rx="10"
+                class="text-primary"
+                fill="currentColor"
+                fill-opacity="0.14"
+                stroke="currentColor"
+                stroke-opacity="0.4"
+            />
+            <line
+                x1="56"
+                y1="186"
+                x2="904"
+                y2="186"
+                stroke="currentColor"
+                stroke-opacity="0.1"
+                stroke-width="1"
+            />
+
+            <!-- Applications Section Header -->
+            <rect
+                x="56"
+                y="208"
+                width="96"
+                height="9"
+                rx="4.5"
+                fill="currentColor"
+                fill-opacity="0.3"
+            />
+            <circle
+                cx="166"
+                cy="212.5"
+                r="7"
+                class="text-primary"
+                fill="currentColor"
+                fill-opacity="0.85"
+            />
+
+            <!-- Application Card Wireframes -->
+            <g>
+                <% previewApps.forEach(function (app) { %>
+                <rect
+                    x="<%= app.x %>"
+                    y="232"
+                    width="<%= app.w %>"
+                    height="64"
+                    rx="12"
+                    fill="currentColor"
+                    fill-opacity="0.04"
+                    stroke="currentColor"
+                    stroke-opacity="0.12"
+                />
+                <rect
+                    x="<%= app.x + 16 %>"
+                    y="248"
+                    width="32"
+                    height="32"
+                    rx="8"
+                    class="text-primary"
+                    fill="currentColor"
+                    fill-opacity="0.2"
+                />
+                <circle
+                    cx="<%= app.x + 32 %>"
+                    cy="264"
+                    r="6"
+                    fill="none"
+                    class="text-primary"
+                    stroke="currentColor"
+                    stroke-opacity="0.7"
+                    stroke-width="1.5"
+                />
+                <rect
+                    x="<%= app.x + 60 %>"
+                    y="251"
+                    width="<%= app.titleW %>"
+                    height="10"
+                    rx="5"
+                    fill="currentColor"
+                    fill-opacity="0.55"
+                />
+                <rect
+                    x="<%= app.x + 60 %>"
+                    y="269"
+                    width="<%= app.subW %>"
+                    height="7"
+                    rx="3.5"
+                    fill="currentColor"
+                    fill-opacity="0.22"
+                />
+                <% }); %>
+            </g>
+
+            <!-- Bookmarks Section Header -->
+            <rect
+                x="56"
+                y="324"
+                width="86"
+                height="9"
+                rx="4.5"
+                fill="currentColor"
+                fill-opacity="0.3"
+            />
+            <circle
+                cx="156"
+                cy="328.5"
+                r="7"
+                class="text-primary"
+                fill="currentColor"
+                fill-opacity="0.85"
+            />
+
+            <!-- Bookmark Category Columns -->
+            <g>
+                <% previewCols.forEach(function (col) { %>
+                <rect
+                    x="<%= col.x %>"
+                    y="348"
+                    width="268"
+                    height="156"
+                    rx="12"
+                    fill="currentColor"
+                    fill-opacity="0.03"
+                    stroke="currentColor"
+                    stroke-opacity="0.12"
+                />
+                <rect
+                    x="<%= col.x + 20 %>"
+                    y="368"
+                    width="<%= col.titleW %>"
+                    height="12"
+                    rx="6"
+                    class="text-primary"
+                    fill="currentColor"
+                    fill-opacity="0.7"
+                />
+                <line
+                    x1="<%= col.x + 20 %>"
+                    y1="392"
+                    x2="<%= col.x + 248 %>"
+                    y2="392"
+                    stroke="currentColor"
+                    stroke-opacity="0.1"
+                />
+                <% col.rows.forEach(function (rowW, idx) { var cy = 414 + idx *
+                30; %>
+                <circle
+                    cx="<%= col.x + 28 %>"
+                    cy="<%= cy %>"
+                    r="6"
+                    fill="currentColor"
+                    fill-opacity="0.25"
+                />
+                <rect
+                    x="<%= col.x + 44 %>"
+                    y="<%= cy - 5 %>"
+                    width="<%= rowW %>"
+                    height="9"
+                    rx="4.5"
+                    fill="currentColor"
+                    fill-opacity="0.4"
+                />
+                <% }); %> <% }); %>
+            </g>
+        </svg>
+    </div>
+</section>

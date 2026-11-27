@@ -24,9 +24,24 @@ module.exports = function (context) {
             'camera=(), microphone=(), geolocation=()'
         );
         context.response.header(
-            'Content-Security-Policy-Report-Only',
-            "default-src 'self' https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https: wss:;"
+            'Content-Security-Policy',
+            "default-src 'self' https:; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https: wss:;"
         );
+        const host =
+            (context.request &&
+                context.request.url &&
+                context.request.url.hostname) ||
+            '';
+        if (
+            canonicalUrl.startsWith('https://') &&
+            host !== 'localhost' &&
+            host !== '127.0.0.1'
+        ) {
+            context.response.header(
+                'Strict-Transport-Security',
+                'max-age=31536000; includeSubDomains'
+            );
+        }
     }
 
     if (context.locals) {

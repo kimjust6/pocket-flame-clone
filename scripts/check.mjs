@@ -34,10 +34,12 @@ for (const file of targets) {
     }
 }
 
-console.log("Running unit tests...");
-const testRes = spawnSync(process.execPath, ["--test", "scripts/unit.test.mjs"], { stdio: "inherit" });
-if (testRes.status !== 0) {
-    process.exit(testRes.status ?? 1);
+console.log('Syncing SEO files...')
+const seoRes = spawnSync(process.execPath, ['scripts/generate-seo-files.mjs'], {
+    stdio: 'inherit',
+})
+if (seoRes.status !== 0) {
+    process.exit(seoRes.status ?? 1)
 }
 
 console.log('Running unit tests...')
