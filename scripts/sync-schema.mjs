@@ -65,22 +65,32 @@ export async function syncProdSchema() {
             `id='${instanceName}' || subdomain='${instanceName}' || cname='${instanceName}'`
         )
 
-    if (instance.status !== 'idle') {
-        console.log(
-            `\nRestarting prod instance '${instance.subdomain}' to apply pb_migrations...`
-        )
-        await pb.collection('instances').update(instance.id, { power: false })
-        await sleep(1500)
-        await pb.collection('instances').update(instance.id, { power: true })
-    } else {
-        console.log(
-            `\nWaking prod instance '${instance.subdomain}' to apply pb_migrations...`
-        )
-        if (!instance.power) {
+    try {
+        if (instance.status !== 'idle') {
+            console.log(
+                `\nRestarting prod instance '${instance.subdomain}' to apply pb_migrations...`
+            )
+            await pb
+                .collection('instances')
+                .update(instance.id, { power: false })
+            await sleep(1500)
             await pb
                 .collection('instances')
                 .update(instance.id, { power: true })
+        } else {
+            console.log(
+                `\nWaking prod instance '${instance.subdomain}' to apply pb_migrations...`
+            )
+            if (!instance.power) {
+                await pb
+                    .collection('instances')
+                    .update(instance.id, { power: true })
+            }
         }
+    } catch (err) {
+        console.warn(
+            `Skipping remote instance restart (${err?.message || err}). Restart from PocketHost dashboard if new pb_migrations were added.`
+        )
     }
 
     const host = instance.cname || `${instance.subdomain}.pockethost.io`
