@@ -1,10 +1,10 @@
-<% const safeCssColor = (val, fallback) => { if (typeof val !== 'string') return
-fallback; const trimmed = val.trim(); return
-/^#([0-9a-fA-F]{3,8})$/.test(trimmed) ||
-/^(rgb|hsl)a?\([0-9.,%\s]+\)$/.test(trimmed) ? trimmed : fallback; }; const s =
-(locals.settings || (locals.data && locals.data.settings) || {}); const bgLight
-= safeCssColor(s.color_background_light, '#F8FAFC'); const priLight =
-safeCssColor(s.color_primary_light, '#0F172A'); const accLight =
+<% const safeCssColor = (val, fallback) => { if (typeof val !== 'string') {
+return fallback; } const trimmed = val.trim(); const isHex =
+/^#([0-9a-fA-F]{3,8})$/.test(trimmed); const isFunc =
+/^(rgb|hsl)a?\([0-9.,%\s]+\)$/.test(trimmed); return isHex || isFunc ? trimmed :
+fallback; }; const s = locals.settings || (locals.data && locals.data.settings)
+|| {}; const bgLight = safeCssColor(s.color_background_light, '#F8FAFC'); const
+priLight = safeCssColor(s.color_primary_light, '#0F172A'); const accLight =
 safeCssColor(s.color_accent_light, '#EAB308'); const bgDark =
 safeCssColor(s.color_background, '#282525'); const priDark =
 safeCssColor(s.color_primary, '#d9d9d9'); const accDark =

@@ -8,7 +8,6 @@
         'OBJECT',
         'EMBED',
         'FOREIGNOBJECT',
-        'STYLE',
         'LINK',
         'META',
         'BASE',
@@ -43,15 +42,15 @@
                                 name === 'formaction' ||
                                 name === 'action') &&
                             (val.startsWith('javascript:') ||
-                                val.startsWith('data:') ||
-                                val.startsWith('vbscript:'))
+                                val.startsWith('vbscript:') ||
+                                (val.startsWith('data:') &&
+                                    !val.startsWith('data:image/')))
                         ) {
                             child.removeAttribute(attr.name)
                         } else if (
                             name === 'style' &&
                             (val.includes('expression(') ||
-                                val.includes('javascript:') ||
-                                val.includes('url('))
+                                val.includes('javascript:'))
                         ) {
                             child.removeAttribute(attr.name)
                         }
