@@ -1,7 +1,7 @@
 {
     "description": "DO NOT DELETE THIS FILE. This file is used to keep track of which files have been synced in the most recent deployment. If you delete this file a resync will need to be done (which can take a while) - read more: https://github.com/SamKirkland/FTP-Deploy-Action",
     "version": "1.0.0",
-    "generatedTime": 1795990146241,
+    "generatedTime": 1796219755395,
     "data": [
         {
             "type": "file",
@@ -798,8 +798,8 @@
         {
             "type": "file",
             "name": "pb_hooks/pages/register/index.ejs",
-            "size": 387,
-            "hash": "2aff9ed6bd5a4ebb907ac6b2a8d831c3a42b04f48df3f503d218af66dc7fb851"
+            "size": 419,
+            "hash": "7049d8a9e6efa246e87a31a725e5208489a87590634bde6d9b7b8eb0c8bd229a"
         },
         {
             "type": "file",
@@ -816,8 +816,8 @@
         {
             "type": "file",
             "name": "pb_hooks/pages/login/index.ejs",
-            "size": 370,
-            "hash": "b42f486e34e39891596fb24f78d00671fc0eb9f1f457318b6b9840a2dae89f42"
+            "size": 402,
+            "hash": "3594d1f8c4b7f1be2ecfb4681414096d42dc1588cafb635718bc8eb5537b4869"
         },
         {
             "type": "file",

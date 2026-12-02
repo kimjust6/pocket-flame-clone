@@ -1,15 +1,19 @@
 import { spawnSync } from 'node:child_process'
-import { readdirSync, statSync } from 'node:fs'
+import { readdirSync, readFileSync, statSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import { join } from 'node:path'
 
-function collectJsFiles(dir, files = []) {
+const require = createRequire(import.meta.url)
+const ejs = require('pocketbase-ejs')
+
+function collectFiles(dir, extensions, files = []) {
     for (const entry of readdirSync(dir)) {
         if (entry === 'vendor' || entry === 'node_modules') continue
         const fullPath = join(dir, entry)
         const stat = statSync(fullPath)
         if (stat.isDirectory()) {
-            collectJsFiles(fullPath, files)
-        } else if (entry.endsWith('.js') || entry.endsWith('.mjs')) {
+            collectFiles(fullPath, extensions, files)
+        } else if (extensions.some((ext) => entry.endsWith(ext))) {
             files.push(fullPath)
         }
     }
@@ -17,10 +21,10 @@ function collectJsFiles(dir, files = []) {
 }
 
 const targets = [
-    ...collectJsFiles('scripts'),
-    ...collectJsFiles('pb_public/js'),
-    ...collectJsFiles('pb_migrations'),
-    ...collectJsFiles('pb_hooks/pages'),
+    ...collectFiles('scripts', ['.js', '.mjs']),
+    ...collectFiles('pb_public/js', ['.js', '.mjs']),
+    ...collectFiles('pb_migrations', ['.js', '.mjs']),
+    ...collectFiles('pb_hooks/pages', ['.js', '.mjs']),
     'pb_hooks/lib/common.js',
 ]
 
@@ -31,6 +35,17 @@ for (const file of targets) {
     })
     if (res.status !== 0) {
         process.exit(res.status ?? 1)
+    }
+}
+
+const ejsFiles = collectFiles('pb_hooks/pages', ['.ejs'])
+console.log(`Compiling ${ejsFiles.length} EJS templates...`)
+for (const file of ejsFiles) {
+    try {
+        ejs.compile(readFileSync(file, 'utf8'), { filename: file })
+    } catch (err) {
+        console.error(`EJS compile error in ${file}:`, err?.message || err)
+        process.exit(1)
     }
 }
 
